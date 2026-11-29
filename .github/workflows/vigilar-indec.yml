@@ -13,6 +13,13 @@ on:
     - cron: "30 14 * * 1-5"   # 11:30 en Argentina
     - cron: "30 17 * * 1-5"   # 14:30 en Argentina
   workflow_dispatch:
+    inputs:
+      desde:
+        description: "Empezar a mirar a las (HH:MM, hora argentina)"
+        default: "15:58"
+      hasta:
+        description: "Dejar de mirar a las (HH:MM, hora argentina)"
+        default: "17:05"
 
 permissions:
   actions: write     # para disparar "Actualizar datos"
@@ -33,6 +40,8 @@ jobs:
         env:
           INDEC_API_TOKEN: ${{ secrets.INDEC_API_TOKEN }}
           GH_TOKEN: ${{ github.token }}
+          VIGILAR_DESDE: ${{ inputs.desde }}
+          VIGILAR_HASTA: ${{ inputs.hasta }}
         run: python3 -u scripts/vigilar_indec.py
 
       - name: Avisar por Telegram si algo falló
