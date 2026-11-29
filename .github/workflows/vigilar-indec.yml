@@ -1,0 +1,49 @@
+name: Vigilar la API del INDEC
+
+# De lunes a viernes mira la API del INDEC cada minuto entre las 15:58 y las 17:05
+# (hora argentina) y, apenas aparece un dato nuevo, dispara "Actualizar datos".
+#
+# El cron de GitHub no es puntual: con mucha carga llega horas tarde. Por eso se
+# programa a las 11:30 (y un segundo intento a las 14:30, por si GitHub saltea el
+# primero) y el script espera dormido hasta las 15:58. Si el segundo intento llega
+# mientras el primero sigue mirando, queda en espera y termina sin hacer nada.
+# También se puede correr a mano desde la pestaña Actions.
+on:
+  schedule:
+    - cron: "30 14 * * 1-5"   # 11:30 en Argentina
+    - cron: "30 17 * * 1-5"   # 14:30 en Argentina
+  workflow_dispatch:
+
+permissions:
+  actions: write     # para disparar "Actualizar datos"
+  contents: read
+
+concurrency:
+  group: vigilar-indec
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Mirar la API cada minuto y disparar la actualización
+        env:
+          INDEC_API_TOKEN: ${{ secrets.INDEC_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u scripts/vigilar_indec.py
+
+      - name: Avisar por Telegram si algo falló
+        if: failure()
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ] || exit 0
+          TXT="⚠️ Tablero MECOPOL: falló la vigilancia de la API del INDEC (puede ser el token). La actualización de la noche corre igual.
+          Detalle: ${RUN_URL}"
+          curl -sS -o /dev/null -w "Telegram: HTTP %{http_code}\n" "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TG_CHAT}" --data-urlencode "text=${TXT}" --data-urlencode "disable_web_page_preview=true"
