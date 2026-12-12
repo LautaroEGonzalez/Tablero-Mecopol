@@ -1,0 +1,39 @@
+{
+  "puerto": 8765,
+  "clave": "CAMBIAR",
+  "fog": {
+    "demo": true,
+    "url": "http://IP-DEL-SERVIDOR-FOG",
+    "api_token": "PEGAR_FOG_API_TOKEN",
+    "user_token": "PEGAR_USER_API_TOKEN",
+    "interfaz": "eth0",
+    "cada_segundos": 2
+  },
+  "general": {
+    "lugar": "Banfield",
+    "lat": -34.744,
+    "lon": -58.396,
+    "dolares": [
+      "oficial",
+      "blue",
+      "bolsa"
+    ]
+  },
+
+  "botones": [
+    {"id": "mute", "texto": "Mute", "icono": "mute", "tipo": "teclas", "teclas": "mute", "grupo": "Audio"},
+    {"id": "voldown", "texto": "Vol −", "icono": "vol-down", "tipo": "teclas", "teclas": "vol_down", "grupo": "Audio"},
+    {"id": "volup", "texto": "Vol +", "icono": "vol-up", "tipo": "teclas", "teclas": "vol_up", "grupo": "Audio"},
+    {"id": "prev", "texto": "Anterior", "icono": "prev", "tipo": "teclas", "teclas": "prev", "grupo": "YouTube"},
+    {"id": "play", "texto": "Play / Pausa", "icono": "play", "tipo": "teclas", "teclas": "play_pause", "grupo": "YouTube"},
+    {"id": "next", "texto": "Siguiente", "icono": "next", "tipo": "teclas", "teclas": "next", "grupo": "YouTube"},
+    {"id": "tareas", "texto": "Admin. tareas", "icono": "activity", "tipo": "teclas", "teclas": "ctrl+shift+esc", "grupo": "Sistema"},
+    {"id": "bloquear", "texto": "Me voy", "icono": "lock", "tipo": "bloquear", "confirmar": true, "grupo": "Sistema"},
+    {"id": "recorte", "texto": "Recorte", "icono": "scissors", "tipo": "teclas", "teclas": "win+shift+s", "grupo": "Atajos"},
+    {"id": "claude", "texto": "Claude", "icono": "spark", "tipo": "abrir", "abrir": "%LOCALAPPDATA%\\AnthropicClaude\\claude.exe", "alternativa": "https://claude.ai", "grupo": "Atajos"},
+    {"id": "escritorio", "texto": "Escritorio", "icono": "desktop", "tipo": "teclas", "teclas": "win+d", "grupo": "Atajos"},
+    {"id": "explorador", "texto": "Explorador", "icono": "folder", "tipo": "teclas", "teclas": "win+e", "grupo": "Atajos"},
+    {"id": "fogweb", "texto": "FOG web", "icono": "disc", "tipo": "abrir", "abrir": "http://IP-DEL-SERVIDOR-FOG/fog/management", "grupo": "Atajos"},
+    {"id": "glpi", "texto": "GLPI", "icono": "inventory", "tipo": "abrir", "abrir": "http://IP-DEL-GLPI/", "grupo": "Atajos"}
+  ]
+}

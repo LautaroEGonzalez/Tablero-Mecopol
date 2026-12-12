@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#19212b">
+<title>TabletDeck</title>
+<style>
+/* ===================================================================
+   TabletDeck — estética de equipo de rack
+   Chasis de aluminio anodizado, teclas físicas con LED,
+   displays de vidrio y barras de LEDs segmentadas.
+   LED ámbar = actividad · LED turquesa = OK · LED rojo = alarma
+   =================================================================== */
+@font-face { font-family: "Barlow"; font-weight: 400; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url(fonts/barlow-latin-500-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 300; src: url(fonts/barlow-condensed-latin-300-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --chassis: #19212b;
+  --plate: #212b37;
+  --plate-hi: #2a3644;
+  --edge: #313e4e;
+  --cap-top: #35424f;
+  --cap-bot: #29343f;
+  --cap-side: #121921;
+  --glass: #0d1318;
+  --silk: #c8d2dd;
+  --silk-dim: #7f8d9c;
+  --led-off: #384452;
+  --amber: #ffb13b;
+  --teal: #38d4b0;
+  --red: #ff5468;
+  --pad: clamp(10px, 1.6vw, 18px);
+  --ui: "Barlow", "Roboto", sans-serif;
+  --num: "Barlow Condensed", "Roboto Condensed", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  background: var(--chassis);
+  /* textura de aluminio cepillado, muy sutil */
+  background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px);
+  color: var(--silk); font-family: var(--ui); font-size: 15px;
+  overflow: hidden; user-select: none; -webkit-user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+button { font: inherit; color: inherit; }
+svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* ---------- LEDs ---------- */
+.led { width: 8px; height: 8px; border-radius: 50%; background: var(--led-off); flex: none;
+  box-shadow: inset 0 1px 1px rgba(0,0,0,.5); transition: background .15s, box-shadow .15s; }
+.led.amber { background: var(--amber); box-shadow: 0 0 6px var(--amber), 0 0 1px #fff inset; }
+.led.teal  { background: var(--teal);  box-shadow: 0 0 6px var(--teal), 0 0 1px #fff inset; }
+.led.red   { background: var(--red);   box-shadow: 0 0 6px var(--red), 0 0 1px #fff inset; }
+.led.blink { animation: blink 1.1s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+
+/* ---------- barra superior: cabezal del rack ---------- */
+.head { height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 var(--pad);
+  border-bottom: 1px solid #0f151b; box-shadow: 0 1px 0 rgba(255,255,255,.04); }
+.brand { font-family: var(--num); font-weight: 600; font-size: 20px; letter-spacing: .04em; }
+.brand small { font-weight: 300; color: var(--silk-dim); margin-left: 8px; letter-spacing: 0; }
+.link { display: flex; align-items: center; gap: 7px; color: var(--silk-dim); font-size: 13px; }
+.head .sp { flex: 1; }
+.demo { font-family: var(--num); font-weight: 600; font-size: 13px; color: var(--chassis);
+  background: var(--amber); padding: 1px 8px; border-radius: 3px; }
+.clock { font-family: var(--num); font-weight: 500; font-size: 24px; letter-spacing: .02em; }
+
+/* ---------- carrusel ---------- */
+.viewport { position: absolute; top: 50px; bottom: 66px; left: 0; right: 0; overflow: hidden; }
+.track { display: flex; width: 300%; height: 100%; transition: transform .32s cubic-bezier(.3,.7,.2,1); }
+.screen { width: 33.3333%; height: 100%; padding: var(--pad); overflow: hidden; }
+
+/* ---------- selector inferior (llave de 3 posiciones) ---------- */
+.selector { position: absolute; left: 0; right: 0; bottom: 0; height: 66px; display: flex; gap: 8px;
+  padding: 8px var(--pad) 10px; border-top: 1px solid #0f151b; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.selector button { flex: 1; border: 1px solid var(--edge); border-radius: 8px; background: var(--plate);
+  display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 500; font-size: 16px;
+  color: var(--silk-dim); position: relative; }
+.selector button svg { font-size: 20px; }
+.selector button .led { position: absolute; top: 7px; right: 9px; }
+.selector button.on { background: var(--plate-hi); color: var(--silk); border-color: #44546a; }
+
+/* ---------- placas (frentes de módulo) ---------- */
+.plate { background: var(--plate); border: 1px solid var(--edge); border-radius: 10px; position: relative;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 2px 0 rgba(0,0,0,.25); }
+/* tornillos del frente */
+.plate.screws::before, .plate.screws::after { content: ""; position: absolute; top: 9px; width: 7px; height: 7px;
+  border-radius: 50%; background: radial-gradient(circle at 35% 35%, #5b6a7b, #2a3440 70%);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); }
+.plate.screws::before { left: 9px; } .plate.screws::after { right: 9px; }
+.silk { font-size: 13px; color: var(--silk-dim); font-weight: 500; }
+
+/* ---------- vidrio (displays) ---------- */
+.glass { background: var(--glass); border-radius: 6px; border: 1px solid #070a0d;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.05); }
+
+/* =================== PANTALLA 1 · TECLAS =================== */
+.deck { display: flex; flex-wrap: wrap; align-content: stretch; gap: var(--pad); height: 100%; }
+.bank { display: flex; flex-direction: column; padding: 10px 12px 12px; min-width: 0; }
+.bank > .silk { padding: 0 14px 8px; display: flex; align-items: center; gap: 8px; }
+.bank > .silk::after { content: ""; flex: 1; height: 1px; background: var(--edge); }
+.keys { flex: 1; display: grid; gap: 10px; grid-auto-rows: 1fr; }
+
+.key { position: relative; border: 0; border-radius: 13px; cursor: pointer; min-height: 0;
+  background: linear-gradient(180deg, var(--cap-top), var(--cap-bot));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 -2px 0 rgba(0,0,0,.18), 0 5px 0 var(--cap-side), 0 7px 8px rgba(0,0,0,.35);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  margin-bottom: 5px; transition: transform .06s, box-shadow .06s; }
+.key svg.i { font-size: clamp(28px, 6.2vh, 50px); color: var(--silk); stroke-width: 1.6; }
+.key .lbl { font-weight: 500; font-size: clamp(13px, 2.4vh, 18px); color: var(--silk); }
+.key .lg { position: absolute; left: 11px; top: 8px; font-family: var(--num); font-weight: 500;
+  font-size: 12px; color: var(--silk-dim); letter-spacing: .02em; }
+.key .led { position: absolute; right: 10px; top: 10px; width: 7px; height: 7px; }
+.key:active, .key.down { transform: translateY(4px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 1px 0 var(--cap-side), 0 2px 3px rgba(0,0,0,.3); }
+
+/* tecla "Me voy" con tapa de seguridad */
+.key.danger { background: linear-gradient(180deg, #4a2a33, #3a2029); }
+.key.danger svg.i, .key.danger .lbl { color: #ffd5db; }
+.cover { position: absolute; inset: -3px -3px 2px; border-radius: 14px; z-index: 2;
+  background: repeating-linear-gradient(135deg, rgba(255,84,104,.82) 0 12px, rgba(30,14,18,.86) 12px 24px);
+  border: 1px solid rgba(255,140,150,.5); display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 8px; transform-origin: 50% 0; transition: transform .28s cubic-bezier(.3,.7,.2,1), opacity .28s;
+  box-shadow: 0 6px 10px rgba(0,0,0,.4); pointer-events: none; }
+.cover span { background: rgba(14,8,10,.88); color: #ffd5db; font-size: 12px; font-weight: 600;
+  padding: 3px 9px; border-radius: 4px; }
+.key.open .cover { transform: perspective(600px) rotateX(89deg); opacity: 0; }
+.key.open .led { background: var(--red); box-shadow: 0 0 6px var(--red); animation: blink .6s steps(2, jump-none) infinite; }
+
+/* =================== PANTALLA 2 · FOG =================== */
+.fog { display: grid; grid-template-columns: minmax(250px, 300px) 1fr; gap: var(--pad); height: 100%; }
+.side { display: flex; flex-direction: column; gap: var(--pad); min-height: 0; }
+.side .plate { padding: 12px; }
+.status { display: flex; align-items: center; gap: 10px; padding: 2px 4px 12px; }
+.status b { font-weight: 600; font-size: 17px; }
+.status small { margin-left: auto; color: var(--silk-dim); font-size: 12px; }
+.readouts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #070a0d; overflow: hidden; }
+.ro { background: var(--glass); padding: 10px 12px 9px; }
+.ro .n { font-family: var(--num); font-weight: 500; font-size: clamp(30px, 5.4vh, 40px); line-height: 1; }
+.ro .silk { margin-top: 3px; display: block; }
+.ro.act .n { color: var(--amber); text-shadow: 0 0 12px rgba(255,177,59,.35); }
+.thru { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.thru .big { display: flex; align-items: baseline; gap: 6px; padding: 2px 4px 0; }
+.thru .big .n { font-family: var(--num); font-weight: 500; font-size: clamp(38px, 7vh, 54px); line-height: 1;
+  color: var(--amber); text-shadow: 0 0 14px rgba(255,177,59,.3); }
+.thru .big .u { font-family: var(--num); font-size: 18px; color: var(--silk-dim); }
+.thru .rx { padding: 2px 4px 10px; color: var(--silk-dim); font-size: 13px; }
+.scope { flex: 1; min-height: 60px; position: relative; }
+.scope canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.bays { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 8px;
+  align-content: start; overflow-y: auto; min-height: 0; padding-right: 2px; }
+.bay { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 12px; row-gap: 7px;
+  align-items: center; padding: 10px 14px 10px 12px; background: var(--plate); border: 1px solid var(--edge);
+  border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.bay .host { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bay .pct { font-family: var(--num); font-weight: 500; font-size: 24px; line-height: 1; min-width: 52px; text-align: right; }
+.bay .bar { grid-column: 1 / -1; }
+.bay .meta { grid-column: 1 / -1; display: flex; gap: 14px; font-size: 13px; color: var(--silk-dim); }
+.bay .meta span:last-child { margin-left: auto; }
+.bay.queued { background: transparent; border-style: dashed; }
+.bay.queued .host, .bay.queued .pct { color: var(--silk-dim); }
+.bay.done .pct { color: var(--teal); }
+
+/* barra de LEDs segmentada: 2 elementos, el patrón lo hace el fondo */
+.bar { --segs: 24; height: 12px; border-radius: 2px; position: relative;
+  background: repeating-linear-gradient(90deg, #26313d 0 calc(100% / var(--segs) - 3px), transparent calc(100% / var(--segs) - 3px) calc(100% / var(--segs))); }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; transition: width .5s;
+  background: repeating-linear-gradient(90deg, var(--amber) 0 calc(100% / var(--lit, 1) - 3px), transparent calc(100% / var(--lit, 1) - 3px) calc(100% / var(--lit, 1)));
+  filter: drop-shadow(0 0 3px rgba(255,177,59,.55)); }
+.bar.teal i { background: repeating-linear-gradient(90deg, var(--teal) 0 calc(100% / var(--lit, 1) - 3px), transparent calc(100% / var(--lit, 1) - 3px) calc(100% / var(--lit, 1)));
+  filter: drop-shadow(0 0 3px rgba(56,212,176,.5)); }
+.bar.warn i { background: repeating-linear-gradient(90deg, var(--red) 0 calc(100% / var(--lit, 1) - 3px), transparent calc(100% / var(--lit, 1) - 3px) calc(100% / var(--lit, 1)));
+  filter: drop-shadow(0 0 3px rgba(255,84,104,.5)); }
+
+.idle { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; height: 100%; min-height: 260px; color: var(--silk-dim); text-align: center; border: 1px dashed var(--edge); border-radius: 10px; }
+.idle b { color: var(--silk); font-weight: 500; font-size: 17px; }
+
+/* =================== PANTALLA 3 · GENERAL =================== */
+.gen { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 1.1fr 1fr; gap: var(--pad); height: 100%; }
+.gen .plate { padding: 12px; display: flex; flex-direction: column; min-height: 0; }
+.gen .plate > .silk { padding: 2px 4px 10px; }
+.timecard { grid-row: span 2; justify-content: center; }
+.timecard .glass { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(16px, 3vw, 34px); }
+.bigtime { font-family: var(--num); font-weight: 300; font-size: clamp(96px, 23vh, 170px); line-height: .9; letter-spacing: -.01em; }
+.bigtime .sec { color: var(--silk-dim); font-size: .34em; margin-left: .12em; }
+.date { font-size: clamp(17px, 3vh, 22px); margin-top: 14px; }
+.fognow { display: flex; align-items: center; gap: 10px; margin-top: clamp(18px, 5vh, 40px); padding-top: 14px;
+  border-top: 1px solid #1d2731; color: var(--silk-dim); font-size: 15px; }
+.fognow b { color: var(--silk); font-weight: 500; }
+
+.wx { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-content: center; padding: 12px 16px; }
+.wx .t { font-family: var(--num); font-weight: 300; font-size: clamp(60px, 12vh, 84px); line-height: .9; grid-row: span 2; }
+.wx .d { font-size: 17px; font-weight: 500; align-self: end; }
+.wx .hl { font-family: var(--num); font-size: 18px; color: var(--silk-dim); align-self: start; }
+.wx .hl b { color: var(--silk); font-weight: 500; }
+.kv { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid #1d2731; }
+.kv div { display: flex; flex-direction: column; gap: 1px; }
+.kv b { font-family: var(--num); font-weight: 500; font-size: 20px; }
+.kv span { font-size: 12px; color: var(--silk-dim); }
+
+.fx { flex: 1; display: flex; flex-direction: column; justify-content: space-around; padding: 6px 16px; }
+.fx .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #1d2731; }
+.fx .row:last-child { border: 0; }
+.fx .name { font-weight: 500; }
+.fx .v { font-family: var(--num); font-weight: 500; font-size: clamp(24px, 4.6vh, 32px); }
+.fx .c { grid-column: 1 / -1; font-size: 12px; color: var(--silk-dim); }
+
+.pc { grid-column: span 2; }
+.meters { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #070a0d; overflow: hidden; }
+.meter { background: var(--glass); padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.meter .top { display: flex; justify-content: space-between; align-items: baseline; }
+.meter .n { font-family: var(--num); font-weight: 500; font-size: clamp(28px, 5vh, 36px); line-height: 1; }
+.meter .bar { --segs: 20; height: 16px; }
+.uptime { margin-left: auto; font-weight: 400; }
+
+.muted { color: var(--silk-dim); font-size: 14px; padding: 8px 4px; }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 10px); opacity: 0;
+  background: #2b1c22; border: 1px solid #6b2c39; color: #ffd5db; padding: 9px 16px; border-radius: 6px;
+  font-size: 14px; transition: opacity .2s, transform .2s; pointer-events: none; display: flex; gap: 8px; align-items: center; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* pantallas bajas (tablets con viewport ~533px de alto) */
+@media (max-height: 620px) {
+  .head { height: 44px; } .viewport { top: 44px; bottom: 58px; } .selector { height: 58px; padding-top: 6px; padding-bottom: 7px; }
+  .bank { padding: 8px 10px 10px; } .bank > .silk { padding-bottom: 5px; }
+  .key { gap: 5px; } .key .lg { font-size: 11px; top: 6px; left: 9px; }
+  .bays { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .bay { padding: 8px 12px; row-gap: 5px; } .bay .meta span:nth-child(3) { display: none; }
+}
+@media (max-width: 860px) {
+  .fog { grid-template-columns: 230px 1fr; }
+  .gen { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; overflow-y: auto; }
+  .timecard { grid-row: auto; grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track, .cover, .bar i { transition: none; } .led.blink { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <span class="brand">TabletDeck<small>Soporte UNAJ</small></span>
+  <span class="link"><span class="led" id="linkLed"></span><span id="linkTxt">Buscando la PC</span></span>
+  <span class="sp"></span>
+  <span id="demoTag"></span>
+  <span class="clock" id="clockTop">--:--</span>
+</header>
+
+<main class="viewport" id="vp">
+  <div class="track" id="track">
+
+    <!-- 1 · TECLAS -->
+    <section class="screen" aria-label="Teclas"><div class="deck" id="deck"></div></section>
+
+    <!-- 2 · FOG -->
+    <section class="screen" aria-label="FOG">
+      <div class="fog">
+        <div class="side">
+          <div class="plate">
+            <div class="status"><span class="led" id="fogLed"></span><b id="fogState">Conectando</b><small id="fogUpd"></small></div>
+            <div class="glass readouts">
+              <div class="ro act"><div class="n" id="kActive">0</div><span class="silk">Clonando</span></div>
+              <div class="ro"><div class="n" id="kQueued">0</div><span class="silk">En cola</span></div>
+              <div class="ro"><div class="n" id="kHosts">–</div><span class="silk">Hosts registrados</span></div>
+              <div class="ro"><div class="n" id="kMulti">0</div><span class="silk">Sesiones multicast</span></div>
+            </div>
+          </div>
+          <div class="plate thru">
+            <span class="silk" style="padding:0 4px 4px">Envío del servidor</span>
+            <div class="big"><span class="n" id="kTx">0</span><span class="u" id="kTxU">Mb/s</span></div>
+            <div class="rx" id="kRx">Recibe 0 Mb/s</div>
+            <div class="glass scope"><canvas id="scope"></canvas></div>
+          </div>
+        </div>
+        <div class="bays" id="bays"></div>
+      </div>
+    </section>
+
+    <!-- 3 · GENERAL -->
+    <section class="screen" aria-label="General">
+      <div class="gen">
+        <div class="plate timecard">
+          <div class="glass">
+            <div class="bigtime" id="bigTime">--:--</div>
+            <div class="date" id="bigDate"></div>
+            <div class="fognow"><span class="led" id="fogNowLed"></span><span id="fogNow">FOG sin datos</span></div>
+          </div>
+        </div>
+        <div class="plate" id="wxCard"><span class="silk">Clima</span><div class="glass wx"><span class="muted">Esperando datos</span></div></div>
+        <div class="plate" id="fxCard"><span class="silk">Dólar, precio de venta</span><div class="glass fx"><span class="muted">Esperando datos</span></div></div>
+        <div class="plate pc" id="pcCard"><span class="silk">Esta PC</span><div class="muted">Instalá psutil en la PC para ver CPU, RAM y disco</div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<nav class="selector" id="tabs">
+  <button data-i="0" class="on"><span class="led"></span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Teclas</button>
+  <button data-i="1"><span class="led"></span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>FOG</button>
+  <button data-i="2"><span class="led"></span><svg class="i" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><path d="M4 20h16"/></svg>General</button>
+</nav>
+
+<div class="toast" id="toast"><span class="led red"></span><span id="toastTxt"></span></div>
+
+<script>
+(function () {
+  var KEY = new URLSearchParams(location.search).get("k") || "";
+  var current = 0;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- íconos (línea, 24px) ---------- */
+  var SPK = '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/>';
+  var ICONS = {
+    "mute": SPK + '<path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+    "vol-down": SPK + '<path d="M15.5 9.8a3.2 3.2 0 0 1 0 4.4"/><path d="M18 12h3"/>',
+    "vol-up": SPK + '<path d="M15.5 9.8a3.2 3.2 0 0 1 0 4.4"/><path d="M19.5 12h3M21 10.5v3"/>',
+    "prev": '<path d="M6 5.5v13"/><path d="M18.5 5.5L9 12l9.5 6.5z"/>',
+    "play": '<path d="M4.5 5.5l9 6.5-9 6.5z"/><path d="M17 6v12M20.5 6v12"/>',
+    "next": '<path d="M18 5.5v13"/><path d="M5.5 5.5L15 12l-9.5 6.5z"/>',
+    "activity": '<path d="M3 12h4l2.5-6.5 5 13L17 12h4"/>',
+    "lock": '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/>',
+    "scissors": '<circle cx="6" cy="6.5" r="2.7"/><circle cx="6" cy="17.5" r="2.7"/><path d="M8.3 8.2L20 17M8.3 15.8L20 7"/>',
+    "spark": '<path d="M12 3v18M3 12h18M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/>',
+    "desktop": '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16v4"/>',
+    "folder": '<path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    "disc": '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 5.8a6.2 6.2 0 0 1 6.2 6.2"/>',
+    "inventory": '<path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/>',
+    "terminal": '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4"/>',
+    "globe": '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>'
+  };
+  function icon(name) {
+    if (ICONS[name]) return '<svg class="i" viewBox="0 0 24 24">' + ICONS[name] + "</svg>";
+    return '<span style="font-size:32px;line-height:1">' + esc(name || "•") + "</span>";
+  }
+
+  function api(path, opts) {
+    var sep = path.indexOf("?") >= 0 ? "&" : "?";
+    return fetch(path + sep + "k=" + encodeURIComponent(KEY), opts || {})
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  var toastT;
+  function toast(msg) {
+    $("toastTxt").textContent = msg; $("toast").className = "toast show";
+    clearTimeout(toastT); toastT = setTimeout(function () { $("toast").className = "toast"; }, 2200);
+  }
+
+  /* ---------- navegación ---------- */
+  function go(i) {
+    current = Math.max(0, Math.min(2, i));
+    $("track").style.transform = "translateX(" + (-current * 33.3333) + "%)";
+    var bs = $("tabs").children;
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].className = j === current ? "on" : "";
+      bs[j].firstChild.className = j === current ? "led amber" : "led";
+    }
+    try { localStorage.setItem("deck_tab", current); } catch (e) {}
+    if (current === 1) requestAnimationFrame(drawScope);
+  }
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (b) go(+b.getAttribute("data-i"));
+  });
+  var sx = null, sy = null;
+  $("vp").addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  $("vp").addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+  try { go(+(localStorage.getItem("deck_tab") || 0)); } catch (e) { go(0); }
+
+  /* ---------- teclas ---------- */
+  function flash(led, cls, ms) {
+    led.className = "led " + cls;
+    setTimeout(function () { led.className = "led"; }, ms || 450);
+  }
+  function fire(btn, el) {
+    var led = el.querySelector(".led");
+    if (navigator.vibrate) navigator.vibrate(18);
+    flash(led, "amber", 300);
+    api("/api/accion/" + btn.id, { method: "POST" })
+      .then(function (r) { if (!r.ok) throw new Error(r.error); flash(led, "teal", 500); })
+      .catch(function () { flash(led, "red", 1200); toast("No se pudo ejecutar " + btn.texto + ". Revisá que la PC esté prendida."); });
+  }
+  function bindKey(btn, el) {
+    // efecto de tecla física también con el dedo
+    el.addEventListener("touchstart", function () { el.classList.add("down"); }, { passive: true });
+    el.addEventListener("touchend", function () { el.classList.remove("down"); }, { passive: true });
+    el.addEventListener("touchcancel", function () { el.classList.remove("down"); }, { passive: true });
+    if (!btn.confirmar) { el.addEventListener("click", function () { fire(btn, el); }); return; }
+    var t, lbl = el.querySelector(".lbl");
+    el.addEventListener("click", function () {
+      if (!el.classList.contains("open")) {
+        el.classList.add("open"); clearTimeout(t); lbl.textContent = "Tocá para bloquear";
+        t = setTimeout(function () { el.classList.remove("open"); lbl.textContent = btn.texto; }, 3000);
+        return;
+      }
+      clearTimeout(t); el.classList.remove("open"); lbl.textContent = btn.texto; fire(btn, el);
+    });
+  }
+  function keyHTML(b) {
+    var cover = b.confirmar ? '<span class="cover"><span>Levantar tapa</span></span>' : "";
+    return (b.leyenda ? '<span class="lg">' + esc(b.leyenda) + "</span>" : "") +
+      '<span class="led"></span>' + icon(b.icono) + '<span class="lbl">' + esc(b.texto) + "</span>" + cover;
+  }
+  function loadButtons() {
+    api("/api/botones").then(function (list) {
+      var groups = [], byName = {};
+      list.forEach(function (b) {
+        var g = b.grupo || "Teclas";
+        if (!byName[g]) { byName[g] = { name: g, items: [] }; groups.push(byName[g]); }
+        byName[g].items.push(b);
+      });
+      var deck = $("deck"); deck.innerHTML = "";
+      groups.forEach(function (g) {
+        var n = g.items.length, cols = Math.min(n, 6);
+        var bank = document.createElement("div");
+        bank.className = "plate screws bank";
+        bank.style.flex = cols + " 1 " + (cols * 100) + "px";
+        bank.innerHTML = '<div class="silk">' + esc(g.name) + '</div><div class="keys" style="grid-template-columns:repeat(' + cols + ',1fr)"></div>';
+        var keys = bank.querySelector(".keys");
+        g.items.forEach(function (b) {
+          var el = document.createElement("button");
+          el.className = "key" + (b.confirmar ? " danger" : "");
+          el.setAttribute("aria-label", b.texto);
+          el.innerHTML = keyHTML(b);
+          bindKey(b, el);
+          keys.appendChild(el);
+        });
+        deck.appendChild(bank);
+      });
+    }).catch(function () {
+      $("deck").innerHTML = '<div class="idle"><b>No hay conexión con la PC</b>Fijate que el servidor esté corriendo y que la URL tenga la clave correcta. Reintento en 5 segundos.</div>';
+      setTimeout(loadButtons, 5000);
+    });
+  }
+  loadButtons();
+
+  /* ---------- formatos ---------- */
+  function splitBps(b) {
+    if (b >= 1e9) return [(b / 1e9).toFixed(2), "Gb/s"];
+    if (b >= 1e6) return [(b / 1e6).toFixed(b >= 1e8 ? 0 : 1), "Mb/s"];
+    return [(b / 1e3).toFixed(0), "kb/s"];
+  }
+  function bps(b) { var s = splitBps(b); return s[0] + " " + s[1]; }
+  function isQueued(t) { return /queue|cola|pending/i.test(t.estado) && !(t.pct > 0); }
+  function barHTML(pct, segs, cls) {
+    var lit = Math.round(Math.max(0, Math.min(100, pct)) / 100 * segs);
+    return '<div class="bar ' + (cls || "") + '" style="--segs:' + segs + '"><i style="--lit:' + Math.max(lit, 1) +
+      ";width:" + (lit / segs * 100) + '%"></i></div>';
+  }
+
+  /* ---------- osciloscopio del envío ---------- */
+  var hist = [];
+  function drawScope() {
+    var c = $("scope"), r = c.getBoundingClientRect();
+    if (!r.width) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (c.width !== Math.round(r.width * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+    var ctx = c.getContext("2d"), w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(127,141,156,.12)"; ctx.lineWidth = 1;
+    for (var gx = 1; gx < 6; gx++) { var x = Math.round(w * gx / 6) + .5; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (var gy = 1; gy < 4; gy++) { var y = Math.round(h * gy / 4) + .5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    if (hist.length < 2) return;
+    var max = Math.max.apply(null, hist.concat([10])) * 1.15, n = 90, step = w / (n - 1), x0 = w - (hist.length - 1) * step;
+    ctx.beginPath();
+    hist.forEach(function (v, i) { var px = x0 + i * step, py = h - 4 - (v / max) * (h - 12); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+    ctx.lineWidth = 2 * dpr; ctx.strokeStyle = "#ffb13b"; ctx.shadowColor = "rgba(255,177,59,.6)"; ctx.shadowBlur = 6 * dpr; ctx.stroke();
+    ctx.shadowBlur = 0; ctx.lineTo(w, h); ctx.lineTo(x0, h); ctx.closePath();
+    var gr = ctx.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(255,177,59,.22)"); gr.addColorStop(1, "rgba(255,177,59,0)");
+    ctx.fillStyle = gr; ctx.fill();
+    ctx.fillStyle = "#7f8d9c"; ctx.font = (12 * dpr) + "px Barlow, sans-serif";
+    ctx.fillText("Tope " + Math.round(max / 1.15) + " Mb/s, últimos 3 min", 8 * dpr, 16 * dpr);
+  }
+  window.addEventListener("resize", drawScope);
+
+  /* ---------- FOG ---------- */
+  function renderFog(f) {
+    $("fogLed").className = "led " + (f.online ? "teal" : "red");
+    $("fogState").textContent = f.online ? "FOG en línea" : "FOG no responde";
+    $("fogUpd").textContent = f.online ? (f.actualizado || "") : "";
+    $("demoTag").innerHTML = f.demo ? '<span class="demo">Demo</span>' : "";
+
+    var tasks = f.tareas || [];
+    var active = tasks.filter(function (t) { return !isQueued(t); }).sort(function (a, b) { return b.pct - a.pct; });
+    var queued = tasks.filter(isQueued);
+    $("kActive").textContent = active.length;
+    $("kQueued").textContent = queued.length;
+    $("kHosts").textContent = f.hosts_total == null ? "–" : f.hosts_total;
+    $("kMulti").textContent = (f.multicast || []).length;
+    var tx = splitBps(f.tx_bps || 0);
+    $("kTx").textContent = tx[0]; $("kTxU").textContent = tx[1];
+    $("kRx").textContent = "Recibe " + bps(f.rx_bps || 0);
+    hist = f.historial || [];
+    if (current === 1) drawScope();
+
+    var html = "";
+    (f.multicast || []).forEach(function (m) {
+      html += '<div class="bay"><span class="led amber blink"></span><span class="host">' + esc(m.nombre) +
+        '</span><span class="pct">' + Math.round(m.pct) + "%</span>" + barHTML(m.pct, 24) +
+        '<div class="meta"><span>Multicast</span><span>' + esc(m.clientes) + " equipos</span><span>" + esc(m.estado) + "</span></div></div>";
+    });
+    active.concat(queued).forEach(function (t) {
+      var q = isQueued(t), done = t.pct >= 99.5;
+      var cls = q ? " queued" : done ? " done" : "";
+      var led = q ? "led" : done ? "led teal" : "led amber blink";
+      var meta = q
+        ? "<span>Esperando turno</span><span>" + esc(t.tipo) + "</span><span>" + esc(t.imagen) + "</span>"
+        : "<span>" + esc(t.velocidad || "–") + "</span><span>" + (t.restante ? "Faltan " + esc(t.restante) : "") +
+          "</span><span>" + esc(t.imagen) + "</span><span>" + esc(t.copiado && t.total ? t.copiado + " de " + t.total : "") + "</span>";
+      html += '<div class="bay' + cls + '"><span class="' + led + '"></span><span class="host">' + esc(t.host) +
+        '</span><span class="pct">' + (q ? "–" : Math.floor(t.pct) + "%") + "</span>" +
+        barHTML(q ? 0 : t.pct, 24, done ? "teal" : "") + '<div class="meta">' + meta + "</div></div>";
+    });
+    $("bays").innerHTML = html || '<div class="idle"><svg class="i" viewBox="0 0 24 24" style="font-size:34px">' + ICONS.disc +
+      "</svg><b>No hay clonaciones en curso</b>Cuando mandes una tarea desde FOG, cada equipo aparece acá con su progreso.</div>";
+
+    $("fogNowLed").className = "led " + (!f.online ? "red" : active.length ? "amber blink" : "teal");
+    $("fogNow").innerHTML = !f.online ? "FOG no responde"
+      : active.length ? "<b>" + active.length + " clonando</b>, " + queued.length + " en cola, saliendo a " + bps(f.tx_bps || 0)
+      : "FOG en línea, sin tareas";
+  }
+
+  /* ---------- General ---------- */
+  function money(v) { return v == null ? "–" : "$" + Number(v).toLocaleString("es-AR", { maximumFractionDigits: 0 }); }
+  function renderGeneral(g) {
+    var c = g.clima;
+    if (c) {
+      $("wxCard").innerHTML = '<span class="silk">Clima en ' + esc(c.lugar) + '</span><div class="glass wx">' +
+        '<span class="t">' + c.temp + '°</span><span class="d">' + esc(c.desc) + '</span>' +
+        '<span class="hl"><b>' + c.max + '°</b> / ' + c.min + '°</span>' +
+        '<div class="kv"><div><b>' + c.sensacion + '°</b><span>Sensación</span></div><div><b>' + c.humedad +
+        '%</b><span>Humedad</span></div><div><b>' + c.lluvia + '%</b><span>Prob. lluvia</span></div></div></div>';
+    }
+    if (g.dolar && g.dolar.length) {
+      $("fxCard").innerHTML = '<span class="silk">Dólar, precio de venta</span><div class="glass fx">' + g.dolar.map(function (d) {
+        return '<div class="row"><span class="name">' + esc(d.nombre) + '</span><span class="v">' + money(d.venta) +
+          '</span><span class="c">Compra ' + money(d.compra) + "</span></div>";
+      }).join("") + "</div>";
+    }
+    if (g.pc) {
+      var m = function (label, v) {
+        var cls = v > 85 ? "warn" : v > 65 ? "" : "teal";
+        return '<div class="meter"><div class="top"><span class="silk">' + label + '</span><span class="n">' + Math.round(v) +
+          "%</span></div>" + barHTML(v, 20, cls) + "</div>";
+      };
+      $("pcCard").innerHTML = '<span class="silk" style="display:flex">Esta PC<span class="uptime">Prendida hace ' + esc(g.pc.uptime) +
+        '</span></span><div class="glass meters">' + m("Procesador", g.pc.cpu) + m("Memoria", g.pc.ram) + m("Disco C:", g.pc.disco) + "</div>";
+    }
+  }
+
+  /* ---------- reloj ---------- */
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var d = new Date(), hm = pad(d.getHours()) + ":" + pad(d.getMinutes());
+    $("clockTop").textContent = hm;
+    $("bigTime").innerHTML = hm + '<span class="sec">' + pad(d.getSeconds()) + "</span>";
+    var ds = d.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
+    $("bigDate").textContent = ds.charAt(0).toUpperCase() + ds.slice(1);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- sondeo ---------- */
+  function poll() {
+    api("/api/estado").then(function (s) {
+      $("linkLed").className = "led teal"; $("linkTxt").textContent = "PC conectada";
+      renderFog(s.fog); renderGeneral(s.general);
+    }).catch(function () {
+      $("linkLed").className = "led red"; $("linkTxt").textContent = "Sin conexión con la PC";
+    }).then(function () { setTimeout(poll, 2000); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>
