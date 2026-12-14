@@ -12,6 +12,7 @@ La tablet abre la URL que se imprime al arrancar (incluye la clave).
 import json
 import os
 import random
+import re
 import secrets
 import socket
 import sys
@@ -20,7 +21,7 @@ import time
 import urllib.parse
 import urllib.request
 import webbrowser
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 try:
@@ -174,7 +175,7 @@ STATE = {
     "fog": {"online": False, "error": None, "tareas": [], "multicast": [],
             "hosts_total": None, "rx_bps": 0, "tx_bps": 0,
             "historial": [], "actualizado": None},
-    "general": {"clima": None, "dolar": [], "pc": None,
+    "general": {"clima": None, "feriados": [], "pc": None,
                 "actualizado": None},
 }
 LOCK = threading.Lock()
@@ -392,15 +393,33 @@ def clima():
     }
 
 
-def dolar():
-    d = json.loads(http_get("https://dolarapi.com/v1/dolares"))
-    quiero = CFG["general"].get("dolares", ["oficial", "blue", "bolsa"])
+def feriados():
+    """Proximos feriados nacionales (argentinadatos.com). Junta los dias
+    seguidos con el mismo nombre (ej. los dos de Carnaval) en uno solo."""
+    hoy = date.today()
+    todos = []
+    for anio in (hoy.year, hoy.year + 1):
+        try:
+            todos += json.loads(http_get(
+                "https://api.argentinadatos.com/v1/feriados/%d" % anio))
+        except Exception as e:  # noqa: BLE001  (el del anio que viene puede no estar)
+            if anio == hoy.year:
+                raise
+            log("no pude traer feriados", anio, e)
     out = []
-    for casa in quiero:
-        x = next((i for i in d if i.get("casa") == casa), None)
-        if x:
-            out.append({"nombre": x.get("nombre", casa),
-                        "compra": x.get("compra"), "venta": x.get("venta")})
+    for f in sorted(todos, key=lambda x: x["fecha"]):
+        dia = date.fromisoformat(f["fecha"])
+        if dia < hoy:
+            continue
+        prev = out[-1] if out else None
+        if (prev and prev["nombre"] == f["nombre"]
+                and date.fromisoformat(prev["hasta"]) + timedelta(days=1) == dia):
+            prev["hasta"] = f["fecha"]
+            continue
+        if len(out) == CFG["general"].get("feriados", 3):
+            break
+        out.append({"nombre": f["nombre"], "desde": f["fecha"],
+                    "hasta": f["fecha"], "tipo": f.get("tipo", "")})
     return out
 
 
@@ -423,9 +442,9 @@ def general_loop():
     while True:
         now = time.time()
         upd = {"pc": pc_stats()}
-        if now - last_slow > 600:  # clima y dolar cada 10 minutos
+        if now - last_slow > 600:  # clima y feriados cada 10 minutos
             last_slow = now
-            for key, fn in (("clima", clima), ("dolar", dolar)):
+            for key, fn in (("clima", clima), ("feriados", feriados)):
                 try:
                     upd[key] = fn()
                 except Exception as e:  # noqa: BLE001
@@ -435,6 +454,55 @@ def general_loop():
             STATE["general"]["actualizado"] = datetime.now().strftime(
                 "%H:%M:%S")
         time.sleep(3)
+
+
+# --------------------------------------------------------------------------
+# Estado de la red: ping a los equipos de config.json -> "red"
+# --------------------------------------------------------------------------
+PING_MS = re.compile(r"(?:tiempo|time)\s*([=<])\s*(\d+)", re.I)
+
+
+def ping(host):
+    """Devuelve la latencia en ms (0 si fue <1 ms) o None si no responde."""
+    import subprocess
+    if IS_WINDOWS:
+        cmd = ["ping", "-n", "1", "-w", "1500", host]
+    else:
+        cmd = ["ping", "-c", "1", "-W", "2", host]
+    try:
+        out = subprocess.run(
+            cmd, capture_output=True, timeout=5,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        ).stdout.decode("latin-1", "replace")
+    except Exception:  # noqa: BLE001
+        return None
+    # "Respuesta desde ...: bytes=32 tiempo=4ms TTL=118". Sin TTL= no hubo
+    # respuesta real (ej. "Host de destino inaccesible" devuelve codigo 0).
+    for line in out.splitlines():
+        if "TTL=" in line.upper():
+            m = PING_MS.search(line)
+            return 0 if not m or m.group(1) == "<" else int(m.group(2))
+    return None
+
+
+def red_loop():
+    while True:
+        equipos = CFG.get("red", [])
+        res = [None] * len(equipos)
+
+        def uno(i, eq):
+            res[i] = {"nombre": eq["nombre"], "host": eq["host"],
+                      "ms": ping(eq["host"])}
+
+        hilos = [threading.Thread(target=uno, args=(i, eq), daemon=True)
+                 for i, eq in enumerate(equipos)]
+        for h in hilos:
+            h.start()
+        for h in hilos:
+            h.join(8)
+        with LOCK:
+            STATE["general"]["red"] = [r for r in res if r]
+        time.sleep(CFG.get("red_cada_segundos", 10))
 
 
 # --------------------------------------------------------------------------
@@ -522,6 +590,7 @@ def main():
     port = CFG.get("puerto", 8765)
     threading.Thread(target=fog_loop, daemon=True).start()
     threading.Thread(target=general_loop, daemon=True).start()
+    threading.Thread(target=red_loop, daemon=True).start()
     srv = ThreadingHTTPServer(("0.0.0.0", port), Handler)
     ip = local_ip()
     print("=" * 60)

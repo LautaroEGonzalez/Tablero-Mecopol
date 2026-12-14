@@ -4,7 +4,7 @@ Tres pantallas que se pasan deslizando o con las pestañas de abajo:
 
 1. **Teclas**: mute, controles de YouTube, recorte, Win+L, Claude, escritorio, explorador, FOG web, GLPI, administrador de tareas
 2. **FOG**: progreso de cada clonación (%, velocidad, tiempo restante, GiB copiados), cola, multicast y tráfico de envío del servidor con gráfico
-3. **General**: reloj, clima de Banfield, dólar (oficial, blue, MEP) y CPU/RAM/disco de la PC
+3. **General**: reloj, estado de la red (ping a los equipos de `"red"` en `config.json`), clima de la UNAJ, próximos feriados y CPU/RAM/disco de la PC
 
 La tablet solo muestra una página web. Todo corre en la PC de la oficina.
 
@@ -63,7 +63,9 @@ Usá el cable USB:
    ```
 3. En Fully, la URL pasa a ser `http://localhost:8765/?k=TUCLAVE`
 
-Hay que repetir el `adb reverse` cada vez que se desconecta el cable.
+`usb_tablet.bat` repite el `adb reverse` cada 30 segundos, así se recupera solo si se desenchufa el cable o se reinicia la tablet. Busca `adb` en `%LOCALAPPDATA%\Android\platform-tools` o en el PATH. Para que arranque sin ventana al iniciar sesión, poné un acceso directo a `usb_tablet_oculto.vbs` en `shell:startup`.
+
+Si en la tablet aparece "No hay conexión con la PC" pero la página carga, el túnel anda y lo que está mal es la clave en la URL (ojo con confundir la letra O con el cero).
 
 ## 4. Que arranque solo al prender la PC
 

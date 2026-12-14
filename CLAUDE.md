@@ -12,7 +12,7 @@ Una tablet vieja (**EXO Wave i101L, Android 9**) se usa como **Stream Deck** y p
 
 - **Pantalla Teclas**: atajos que se ejecutan en esta PC (mute, controles de YouTube con teclas multimedia, recorte Win+Shift+S, bloquear con Win+L, abrir Claude, escritorio, explorador, FOG web, GLPI, administrador de tareas)
 - **Pantalla FOG**: progreso de cada clonación del servidor FOG del laboratorio, la cola, multicast y el tráfico de envío del servidor
-- **Pantalla General**: reloj, clima de Banfield, cotizaciones del dólar, CPU/RAM/disco de esta PC
+- **Pantalla General**: reloj, estado de la red (ping a los equipos de `"red"` en `config.json`), clima de la UNAJ, próximos feriados, CPU/RAM/disco de esta PC
 
 ## Cómo funciona
 
@@ -20,7 +20,7 @@ Una tablet vieja (**EXO Wave i101L, Android 9**) se usa como **Stream Deck** y p
 Tablet (Fully Kiosk Browser) ──HTTP cada 2 s──▶ server.py en esta PC (puerto 8765)
                                                    ├─ simula teclas / bloquea / abre apps (ctypes, user32)
                                                    ├─ consulta la API REST de FOG + /fog/status/bandwidth.php
-                                                   └─ consulta open-meteo.com y dolarapi.com
+                                                   └─ consulta open-meteo.com y argentinadatos.com (feriados) y hace ping a la red
 ```
 
 | Archivo | Qué es |
@@ -115,7 +115,8 @@ La tecla `claude` abre `%LOCALAPPDATA%\AnthropicClaude\claude.exe` y, si no exis
 Las redes de la facultad a veces aíslan el WiFi de la red cableada. Alternativa por USB:
 - Bajar platform-tools de Google, activar *Depuración USB* en la tablet
 - `adb reverse tcp:8765 tcp:8765` → en la tablet la URL pasa a ser `http://localhost:8765/?k=CLAVE`
-- Se puede automatizar con un `.bat` que corra `adb reverse` en bucle cada 30 segundos
+- Ya está automatizado: `usb_tablet.bat` corre `adb reverse` en bucle cada 30 segundos y `usb_tablet_oculto.vbs` lo arranca sin ventana (acceso directo en `shell:startup`)
+- Si la página carga pero dice "No hay conexión con la PC", el túnel anda: revisá la clave de la URL (letra O vs. cero)
 
 ---
 
