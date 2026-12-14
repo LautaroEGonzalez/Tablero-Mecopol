@@ -3,8 +3,8 @@
 Tres pantallas que se pasan deslizando o con las pestañas de abajo:
 
 1. **Teclas**: mute, controles de YouTube, recorte, Win+L, Claude, escritorio, explorador, FOG web, GLPI, administrador de tareas
-2. **FOG**: progreso de cada clonación (%, velocidad, tiempo restante, GiB copiados), cola, multicast y tráfico de envío del servidor con gráfico
-3. **General**: reloj, estado de la red (ping a los equipos de `"red"` en `config.json`), clima de la UNAJ, próximos feriados y CPU/RAM/disco de la PC
+2. **FOG**: progreso de cada clonación (%, velocidad, tiempo restante, GiB copiados), cola, multicast y gráfico de envío y recepción de la placa del servidor (10 min / 1 hora)
+3. **General**: reloj, estado de la red (ping a los equipos de `"red"` en `config.json`), clima de la UNAJ (temperatura y cielo medidos en Ezeiza por METAR, máxima/mínima/lluvia de Open-Meteo), próximos feriados y CPU/RAM/disco de la PC
 
 La tablet solo muestra una página web. Todo corre en la PC de la oficina.
 

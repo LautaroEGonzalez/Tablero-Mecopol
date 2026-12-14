@@ -11,7 +11,7 @@ Respondele en español rioplatense, directo y con formato fácil de leer (títul
 Una tablet vieja (**EXO Wave i101L, Android 9**) se usa como **Stream Deck** y panel de monitoreo de la PC de la oficina:
 
 - **Pantalla Teclas**: atajos que se ejecutan en esta PC (mute, controles de YouTube con teclas multimedia, recorte Win+Shift+S, bloquear con Win+L, abrir Claude, escritorio, explorador, FOG web, GLPI, administrador de tareas)
-- **Pantalla FOG**: progreso de cada clonación del servidor FOG del laboratorio, la cola, multicast y el tráfico de envío del servidor
+- **Pantalla FOG**: progreso de cada clonación del servidor FOG del laboratorio, la cola, multicast y un gráfico del envío y la recepción de la placa del servidor (10 min / 1 hora)
 - **Pantalla General**: reloj, estado de la red (ping a los equipos de `"red"` en `config.json`), clima de la UNAJ, próximos feriados, CPU/RAM/disco de esta PC
 
 ## Cómo funciona
@@ -20,7 +20,7 @@ Una tablet vieja (**EXO Wave i101L, Android 9**) se usa como **Stream Deck** y p
 Tablet (Fully Kiosk Browser) ──HTTP cada 2 s──▶ server.py en esta PC (puerto 8765)
                                                    ├─ simula teclas / bloquea / abre apps (ctypes, user32)
                                                    ├─ consulta la API REST de FOG + /fog/status/bandwidth.php
-                                                   └─ consulta open-meteo.com y argentinadatos.com (feriados) y hace ping a la red
+                                                   └─ clima: METAR de aviationweather.gov (observación real) + open-meteo.com (pronóstico); feriados de argentinadatos.com; ping a la red
 ```
 
 | Archivo | Qué es |
@@ -96,9 +96,11 @@ Con eso:
    curl "http://FOG/fog/status/bandwidth.php?dev=INTERFAZ"
    ```
    - Si `bandwidth.php` devuelve `{"dev":"unknown","rx":0,"tx":0}`, la interfaz está mal
-   - Si la API devuelve 403, falta tildar "User API Enable" o hay un token mal copiado
+   - `bandwidth.php` devuelve la **velocidad actual en Mbps enteros** (`{"rx":1,"tx":0,"speed":2000}`), no un contador: no hay que restar lecturas
+   - Si la API devuelve 403, puede ser el **FOG API Token** equivocado; 401, el **User API Token** inválido o sin "User API Enable". Probá también con los dos tokens invertidos, que es fácil confundirlos
 4. Reiniciá el servidor y revisá `/api/fog/crudo?k=CLAVE`. **Si hay tareas activas**, compará los nombres de los campos con lo que lee `parse_task()` en `server.py` (`percent`, `pct`, `bpm`, `timeRemaining`, `dataCopied`, `dataTotal`, `host.name`, `state.name`, `type.name`, `image.name`) y ajustalo si la versión de FOG usa otros. Si no hay tareas activas, avisale que lo pruebe la próxima vez que clone un aula
 5. Lo mismo para multicast: la clave de la lista en `/fog/multicastsession/current` puede variar según la versión
+6. **FOG 1.7** (el de la UNAJ es 1.7.1) cambió la API: las listas vienen en `data` con `recordsTotal` (formato DataTables), y las tareas traen `hostID`/`stateID`/`typeID` en vez de objetos anidados (`?expand` no los anida). `server.py` ya lo resuelve: saca el nombre del host y la imagen de `hostLink`/`imageLink` (`(14) - AULA25-007`) y los nombres de estado y tipo de `/fog/taskstate` y `/fog/tasktype`. Sigue entendiendo el formato viejo
 
 ### 5. Botón de Claude
 La tecla `claude` abre `%LOCALAPPDATA%\AnthropicClaude\claude.exe` y, si no existe, abre claude.ai. Verificá dónde está instalada la app de escritorio en esta PC (`where claude`, buscar en `%LOCALAPPDATA%` y en `Program Files`) y corregí la ruta en `config.json` si hace falta.

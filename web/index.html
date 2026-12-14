@@ -154,6 +154,18 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
 .thru .rx { padding: 2px 4px 10px; color: var(--silk-dim); font-size: 13px; }
 .scope { flex: 1; min-height: 60px; position: relative; }
 .scope canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.thru { justify-content: center; }
+.fogmain { display: flex; flex-direction: column; gap: var(--pad); min-height: 0; }
+.fogmain .bays { flex: 1; }
+.bw { flex: 0 0 46%; display: flex; flex-direction: column; padding: 10px 12px 12px; min-height: 0; }
+.bwhead { display: flex; align-items: center; gap: 14px; padding: 0 4px 8px; }
+.bwhead .sp { flex: 1; }
+.bwhead .lg { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--silk-dim); }
+.bwhead .lg i { width: 14px; height: 3px; border-radius: 2px; }
+.bwhead .lg.tx i { background: var(--amber); } .bwhead .lg.rx i { background: #8fb8e0; }
+.rng { border: 1px solid var(--edge); background: var(--glass); color: var(--silk-dim); border-radius: 5px;
+  padding: 3px 10px; font-size: 13px; font-weight: 500; }
+.rng.on { background: var(--plate-hi); color: var(--silk); border-color: #44546a; }
 
 .bays { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 8px;
   align-content: start; overflow-y: auto; min-height: 0; padding-right: 2px; }
@@ -301,10 +313,20 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
             <span class="silk" style="padding:0 4px 4px">Envío del servidor</span>
             <div class="big"><span class="n" id="kTx">0</span><span class="u" id="kTxU">Mb/s</span></div>
             <div class="rx" id="kRx">Recibe 0 Mb/s</div>
+          </div>
+        </div>
+        <div class="fogmain">
+          <div class="bays" id="bays"></div>
+          <div class="plate bw">
+            <div class="bwhead">
+              <span class="silk" id="bwTitle">Placa de red del servidor</span>
+              <span class="lg tx"><i></i>Envío</span><span class="lg rx"><i></i>Recepción</span>
+              <span class="sp"></span>
+              <button class="rng on" data-r="10">10 min</button><button class="rng" data-r="60">1 hora</button>
+            </div>
             <div class="glass scope"><canvas id="scope"></canvas></div>
           </div>
         </div>
-        <div class="bays" id="bays"></div>
       </div>
     </section>
 
@@ -488,30 +510,75 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
       ";width:" + (lit / segs * 100) + '%"></i></div>';
   }
 
-  /* ---------- osciloscopio del envío ---------- */
-  var hist = [];
+  /* ---------- gráfico de la placa del servidor (envío y recepción) ---------- */
+  var hist = [], histHora = [], ahora = 0, rango = 10;
+  try { rango = +(localStorage.getItem("bw_rango") || 10) === 60 ? 60 : 10; } catch (e) {}
+  function niceMax(v) {  // tope "redondo" para la escala: 1, 2, 5, 10, 20, 50...
+    var p = Math.pow(10, Math.floor(Math.log(v) / Math.LN10)), m = v / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
+  }
   function drawScope() {
     var c = $("scope"), r = c.getBoundingClientRect();
     if (!r.width) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (c.width !== Math.round(r.width * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
     var ctx = c.getContext("2d"), w = c.width, h = c.height;
+    var L = 56 * dpr, R = 10 * dpr, T = 10 * dpr, B = 22 * dpr, pw = w - L - R, ph = h - T - B;
+    var data = rango === 60 ? histHora : hist, span = rango * 60;
+    var peak = 0;
+    data.forEach(function (p) { peak = Math.max(peak, p[0], p[1]); });
+    var max = niceMax(Math.max(peak * 1.1, 2));
     ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = "rgba(127,141,156,.12)"; ctx.lineWidth = 1;
-    for (var gx = 1; gx < 6; gx++) { var x = Math.round(w * gx / 6) + .5; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (var gy = 1; gy < 4; gy++) { var y = Math.round(h * gy / 4) + .5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-    if (hist.length < 2) return;
-    var max = Math.max.apply(null, hist.concat([10])) * 1.15, n = 90, step = w / (n - 1), x0 = w - (hist.length - 1) * step;
-    ctx.beginPath();
-    hist.forEach(function (v, i) { var px = x0 + i * step, py = h - 4 - (v / max) * (h - 12); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
-    ctx.lineWidth = 2 * dpr; ctx.strokeStyle = "#ffb13b"; ctx.shadowColor = "rgba(255,177,59,.6)"; ctx.shadowBlur = 6 * dpr; ctx.stroke();
-    ctx.shadowBlur = 0; ctx.lineTo(w, h); ctx.lineTo(x0, h); ctx.closePath();
-    var gr = ctx.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(255,177,59,.22)"); gr.addColorStop(1, "rgba(255,177,59,0)");
-    ctx.fillStyle = gr; ctx.fill();
-    ctx.fillStyle = "#7f8d9c"; ctx.font = (12 * dpr) + "px Barlow, sans-serif";
-    ctx.fillText("Tope " + Math.round(max / 1.15) + " Mb/s, últimos 3 min", 8 * dpr, 16 * dpr);
+    ctx.font = (12 * dpr) + "px Barlow, sans-serif"; ctx.fillStyle = "#7f8d9c"; ctx.lineWidth = 1;
+    // grilla horizontal con la escala en Mb/s
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (var g = 0; g <= 4; g++) {
+      var y = Math.round(T + ph - ph * g / 4) + .5;
+      ctx.strokeStyle = g ? "rgba(127,141,156,.12)" : "rgba(127,141,156,.3)";
+      ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke();
+      var val = max * g / 4;
+      ctx.fillText((val >= 1000 ? (val / 1000).toLocaleString("es-AR") + " Gb/s" : (+val.toFixed(1)).toLocaleString("es-AR") + " Mb/s"), L - 8 * dpr, y);
+    }
+    // marcas de tiempo
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    var marcas = rango === 60 ? [60, 45, 30, 15, 0] : [10, 8, 6, 4, 2, 0];
+    marcas.forEach(function (m) {
+      var x = Math.round(L + pw * (1 - m / rango)) + .5;
+      ctx.strokeStyle = "rgba(127,141,156,.12)"; ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke();
+      ctx.textAlign = m === 0 ? "right" : m === rango ? "left" : "center";
+      ctx.fillText(m ? "-" + m + " min" : "ahora", x, h - 5 * dpr);
+    });
+    if (data.length < 2) {
+      ctx.textAlign = "center"; ctx.fillText(rango === 60 ? "Juntando datos: el primer punto aparece a los 30 s" : "Juntando datos…", L + pw / 2, T + ph / 2);
+      return;
+    }
+    // cada punto trae su hora (p[2]); el eje X va de "ahora - rango" a "ahora"
+    function xDe(p) { return L + pw * (1 - Math.min(Math.max((ahora - p[2]) / span, 0), 1)); }
+    var x0 = xDe(data[0]), xN = xDe(data[data.length - 1]);
+    function serie(idx, color, glow, fill) {
+      ctx.beginPath();
+      data.forEach(function (p, i) { var px = xDe(p), py = T + ph - Math.min(p[idx] / max, 1) * ph; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+      ctx.lineWidth = 2 * dpr; ctx.strokeStyle = color; ctx.shadowColor = glow; ctx.shadowBlur = glow ? 6 * dpr : 0; ctx.stroke();
+      ctx.shadowBlur = 0;
+      if (fill) {
+        ctx.lineTo(xN, T + ph); ctx.lineTo(x0, T + ph); ctx.closePath();
+        var gr = ctx.createLinearGradient(0, T, 0, T + ph); gr.addColorStop(0, fill); gr.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gr; ctx.fill();
+      }
+    }
+    serie(1, "#8fb8e0", null, null);                                       // recepción
+    serie(0, "#ffb13b", "rgba(255,177,59,.6)", "rgba(255,177,59,.2)");    // envío, arriba
   }
   window.addEventListener("resize", drawScope);
+  [].forEach.call(document.querySelectorAll(".rng"), function (b) {
+    b.classList.toggle("on", +b.getAttribute("data-r") === rango);
+    b.addEventListener("click", function () {
+      rango = +b.getAttribute("data-r");
+      try { localStorage.setItem("bw_rango", rango); } catch (e) {}
+      [].forEach.call(document.querySelectorAll(".rng"), function (o) { o.classList.toggle("on", o === b); });
+      drawScope();
+    });
+  });
 
   /* ---------- FOG ---------- */
   function renderFog(f) {
@@ -530,7 +597,12 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
     var tx = splitBps(f.tx_bps || 0);
     $("kTx").textContent = tx[0]; $("kTxU").textContent = tx[1];
     $("kRx").textContent = "Recibe " + bps(f.rx_bps || 0);
-    hist = f.historial || [];
+    var conHora = function (p) { return p && p.length >= 3; };
+    hist = (f.historial || []).filter(conHora);
+    histHora = (f.historial_hora || []).filter(conHora);
+    ahora = f.ahora || (hist.length ? hist[hist.length - 1][2] : 0);
+    $("bwTitle").textContent = "Placa " + (f.interfaz || "de red") + " del servidor" +
+      (f.enlace_mbps ? " · enlace " + (f.enlace_mbps >= 1000 ? f.enlace_mbps / 1000 + " Gb/s" : f.enlace_mbps + " Mb/s") : "");
     if (current === 1) drawScope();
 
     var html = "";
@@ -576,7 +648,8 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   function renderGeneral(g) {
     var c = g.clima;
     if (c) {
-      $("wxCard").innerHTML = '<span class="silk">Clima en ' + esc(c.lugar) + '</span><div class="glass wx">' +
+      $("wxCard").innerHTML = '<span class="silk" style="display:flex">Clima en ' + esc(c.lugar) +
+        (c.fuente ? '<span class="uptime">' + esc(c.fuente) + "</span>" : "") + '</span><div class="glass wx">' +
         '<span class="t">' + c.temp + '°</span><span class="d">' + esc(c.desc) + '</span>' +
         '<span class="hl"><b>' + c.max + '°</b> / ' + c.min + '°</span>' +
         '<div class="kv"><div><b>' + c.sensacion + '°</b><span>Sensación</span></div><div><b>' + c.humedad +
