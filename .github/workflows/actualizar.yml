@@ -1,7 +1,7 @@
 name: Actualizar datos
 
 # El dato de las 16 h lo atrapa "Vigilar la API del INDEC" (vigilar-indec.yml),
-# que mira la API cada minuto hasta las 17:05 y dispara esta Action. Además corre
+# que mira la API de 15:58 a 21:00 y dispara esta Action. Además corre
 # todos los días a las 18:30 de Argentina (21:30 UTC) como respaldo; GitHub suele
 # demorar ese cron varias horas. También se puede correr a mano desde la pestaña
 # Actions, y corre sola cuando se cambia el script o la configuración.

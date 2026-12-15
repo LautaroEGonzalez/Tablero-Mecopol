@@ -2,9 +2,9 @@
 MECOPOL · Vigía de la API del INDEC
 ===================================
 
-El INDEC publica a las 16 h. Este script mira la API cada minuto, de 15:58 a 17:05
-(hora argentina), y cuando aparece algo nuevo dispara la Action "Actualizar datos",
-que baja todo, recalcula, publica y avisa por Telegram.
+El INDEC publica a las 16 h, pero la API puede cargar el dato más tarde. Este script la
+mira cada minuto de 15:58 a 17:05 y cada 10 minutos hasta las 21:00 (hora argentina), y
+cuando aparece algo nuevo dispara la Action "Actualizar datos", que baja todo, recalcula, publica y avisa por Telegram.
 
 Cada consulta es mínima: solo pide la columna "periodo" de las filas más recientes de
 cada tabla que usa el tablero. La "huella" de una tabla es su último período más la
@@ -13,7 +13,11 @@ un mes que había subido a medias.
 
 Si la Action arranca antes de las 15:58 (el cron de GitHub suele llegar con demora, por
 eso se programa temprano), espera dormida. Si arranca después de las 16:00, dispara una
-actualización apenas empieza, por si el dato ya salió. Después de las 17:05 no hace nada.
+actualización apenas empieza, por si el dato ya salió. Al cerrar la ventana (o si arranca
+después) dispara una última, como respaldo. Los fines de semana no hace nada.
+
+GitHub corta cada corrida a las 6 horas (timeout-minutes: 350 en el workflow). Si a las
+5 horas la ventana no terminó, el script lanza una corrida nueva que lo releva y termina.
 
 Usa solo la biblioteca estándar, para arrancar sin instalar nada. Variables de entorno:
 INDEC_API_TOKEN (obligatoria), VIGILAR_DESDE / VIGILAR_HASTA (HH:MM, opcionales).
@@ -33,6 +37,9 @@ AR = timezone(timedelta(hours=-3))          # Argentina no tiene horario de vera
 API = "https://api.indec.gob.ar/v1/"
 TOKEN = os.environ.get("INDEC_API_TOKEN", "").strip()
 WORKFLOW = "actualizar.yml"
+VIGIA = "vigilar-indec.yml"
+VIDA = timedelta(hours=5)                  # después de esto, se pasa la posta a otra corrida
+INTENSIVA = "17:05"                         # hasta acá, cada minuto; después, cada 10
 PUBLICA = "16:00"                           # hora en que el INDEC sube los informes
 
 # Las tablas que lee scripts/actualizar.py, con filtros parecidos a los suyos.
@@ -87,10 +94,29 @@ def huellas():
 
 def disparar(motivo):
     print(f"🚀 {ahora():%H:%M:%S} · se dispara la actualización: {motivo}")
-    r = subprocess.run(["gh", "workflow", "run", WORKFLOW, "--ref", os.environ.get("GITHUB_REF_NAME", "main")],
-                       capture_output=True, text=True)
-    if r.returncode != 0:
-        print(f"::error::No se pudo disparar {WORKFLOW}: {r.stderr.strip()}")
+    return lanzar(WORKFLOW)
+
+
+def lanzar(workflow, **inputs):
+    """Corre otro workflow del repositorio, con tres intentos. Devuelve si se pudo."""
+    orden = ["gh", "workflow", "run", workflow, "--ref", os.environ.get("GITHUB_REF_NAME", "main")]
+    for k, v in inputs.items():
+        orden += ["-f", f"{k}={v}"]
+    for i in range(3):
+        r = subprocess.run(orden, capture_output=True, text=True)
+        if r.returncode == 0:
+            return True
+        print(f"  ⚠️ no se pudo lanzar {workflow} (intento {i + 1}): {r.stderr.strip()}")
+        time.sleep(10)
+    print(f"::error::No se pudo lanzar {workflow}")
+    return False
+
+
+def relevar(desde, hasta):
+    """Pasa la posta a una corrida nueva, que queda en espera hasta que termina esta."""
+    print(f"🔁 {ahora():%H:%M:%S} · relevo: sigue otra corrida, para no chocar con el límite de GitHub")
+    if not lanzar(VIGIA, desde=f"{desde:%H:%M}", hasta=f"{hasta:%H:%M}"):
+        sys.exit(1)
 
 
 def dormir_hasta(t):
@@ -104,13 +130,20 @@ def main():
         sys.exit(1)
     hoy = ahora()
     desde = a_las(os.environ.get("VIGILAR_DESDE") or "15:58", hoy)
-    hasta = a_las(os.environ.get("VIGILAR_HASTA") or "17:05", hoy)
+    hasta = a_las(os.environ.get("VIGILAR_HASTA") or "21:00", hoy)
+    intensiva, posta = a_las(INTENSIVA, hoy), hoy + VIDA
+    if hoy.weekday() >= 5:
+        print("Fin de semana: el INDEC no publica. Nada que hacer.")
+        return
     if hoy >= hasta:
-        print(f"Son las {hoy:%H:%M}: ya pasó la ventana ({desde:%H:%M}–{hasta:%H:%M}). Nada que hacer.")
+        print(f"Son las {hoy:%H:%M}: ya pasó la ventana ({desde:%H:%M}–{hasta:%H:%M}).")
+        disparar("la vigilancia arrancó después de la ventana")
         return
     if hoy < desde:
         print(f"Son las {hoy:%H:%M}. Espero hasta las {desde:%H:%M} para empezar a mirar la API del INDEC.")
-        dormir_hasta(desde)
+        dormir_hasta(min(desde, posta))
+        if posta <= desde:
+            return relevar(desde, hasta)
 
     previa = huellas()
     print(f"👀 {ahora():%H:%M:%S} · huella inicial: {previa}")
@@ -119,8 +152,10 @@ def main():
 
     proximo = ahora().replace(second=0, microsecond=0) + timedelta(minutes=1)
     while proximo < hasta:
+        if proximo >= posta:
+            return relevar(desde, hasta)
         dormir_hasta(proximo)
-        proximo += timedelta(minutes=1)
+        proximo += timedelta(minutes=1 if proximo < intensiva else 10)
         actual = huellas()
         nuevas = []
         for t, h in actual.items():
@@ -135,6 +170,7 @@ def main():
         else:
             print(f"   {ahora():%H:%M:%S} · sin novedades")
     print(f"Fin de la ventana ({hasta:%H:%M}).")
+    disparar("cierre de la ventana, como respaldo")
 
 
 if __name__ == "__main__":

@@ -1,12 +1,15 @@
 name: Vigilar la API del INDEC
 
-# De lunes a viernes mira la API del INDEC cada minuto entre las 15:58 y las 17:05
-# (hora argentina) y, apenas aparece un dato nuevo, dispara "Actualizar datos".
+# De lunes a viernes mira la API del INDEC cada minuto entre las 15:58 y las 17:05,
+# y cada 10 minutos hasta las 21:00 (hora argentina). Apenas aparece un dato nuevo,
+# dispara "Actualizar datos".
 #
 # El cron de GitHub no es puntual: con mucha carga llega horas tarde. Por eso se
 # programa a las 11:30 (y un segundo intento a las 14:30, por si GitHub saltea el
 # primero) y el script espera dormido hasta las 15:58. Si el segundo intento llega
-# mientras el primero sigue mirando, queda en espera y termina sin hacer nada.
+# mientras el primero sigue mirando, queda en espera. Si una corrida arranca tan
+# temprano que no llega al final de la ventana antes del límite de GitHub, a las 5 horas
+# lanza otra que la releva.
 # También se puede correr a mano desde la pestaña Actions.
 on:
   schedule:
@@ -19,10 +22,10 @@ on:
         default: "15:58"
       hasta:
         description: "Dejar de mirar a las (HH:MM, hora argentina)"
-        default: "17:05"
+        default: "21:00"
 
 permissions:
-  actions: write     # para disparar "Actualizar datos"
+  actions: write     # para disparar "Actualizar datos" y relevarse
   contents: read
 
 concurrency:
