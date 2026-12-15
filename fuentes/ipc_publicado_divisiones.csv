@@ -90,3 +90,94 @@ mes,region,division,mensual,interanual,acum_anio
 2026-09,Patagonia,Educación,1.6,38.9,32.1
 2026-09,Patagonia,Restaurantes y hoteles,0.1,28.6,21.2
 2026-09,Patagonia,Bienes y servicios varios,1.2,28.4,19.1
+2026-11,Nacional,Nivel general,1.5,31.9,28.3
+2026-11,Nacional,Alimentos y bebidas no alcohólicas,0.1,31.1,27.1
+2026-11,Nacional,Bebidas alcohólicas y tabaco,0.6,19.9,16.6
+2026-11,Nacional,Prendas de vestir y calzado,1.4,11.0,9.8
+2026-11,Nacional,"Vivienda, agua, electricidad, gas y otros combustibles",3.5,51.3,46.3
+2026-11,Nacional,Equipamiento y mantenimiento del hogar,2.6,25.2,22.8
+2026-11,Nacional,Salud,2.0,32.6,29.9
+2026-11,Nacional,Transporte,1.5,32.4,27.3
+2026-11,Nacional,Comunicación,2.1,36.1,31.8
+2026-11,Nacional,Recreación y cultura,2.7,34.7,31.4
+2026-11,Nacional,Educación,1.8,38.8,38.2
+2026-11,Nacional,Restaurantes y hoteles,1.7,32.6,28.5
+2026-11,Nacional,Bienes y servicios varios,1.9,31.4,28.1
+2026-11,GBA,Nivel general,1.8,32.1,28.5
+2026-11,GBA,Alimentos y bebidas no alcohólicas,0.2,30.5,27.2
+2026-11,GBA,Bebidas alcohólicas y tabaco,0.7,20.5,16.9
+2026-11,GBA,Prendas de vestir y calzado,1.5,10.7,9.3
+2026-11,GBA,"Vivienda, agua, electricidad, gas y otros combustibles",3.0,45.9,40.5
+2026-11,GBA,Equipamiento y mantenimiento del hogar,2.9,26.2,23.4
+2026-11,GBA,Salud,2.4,33.8,30.7
+2026-11,GBA,Transporte,1.9,34.3,28.8
+2026-11,GBA,Comunicación,2.3,37.8,32.9
+2026-11,GBA,Recreación y cultura,2.8,33.8,30.3
+2026-11,GBA,Educación,1.9,38.9,39.4
+2026-11,GBA,Restaurantes y hoteles,2.3,32.8,29.3
+2026-11,GBA,Bienes y servicios varios,1.8,34.3,29.9
+2026-11,Pampeana,Nivel general,1.4,32.0,28.3
+2026-11,Pampeana,Alimentos y bebidas no alcohólicas,0.1,31.7,27.2
+2026-11,Pampeana,Bebidas alcohólicas y tabaco,0.5,19.5,16.4
+2026-11,Pampeana,Prendas de vestir y calzado,1.1,10.5,9.5
+2026-11,Pampeana,"Vivienda, agua, electricidad, gas y otros combustibles",4.6,55.6,50.6
+2026-11,Pampeana,Equipamiento y mantenimiento del hogar,2.3,25.6,23.4
+2026-11,Pampeana,Salud,1.6,32.0,29.6
+2026-11,Pampeana,Transporte,1.3,30.8,26.2
+2026-11,Pampeana,Comunicación,1.9,35.4,31.3
+2026-11,Pampeana,Recreación y cultura,2.4,37.9,34.5
+2026-11,Pampeana,Educación,1.7,37.2,35.3
+2026-11,Pampeana,Restaurantes y hoteles,1.2,33.6,28.5
+2026-11,Pampeana,Bienes y servicios varios,2.0,30.1,27.5
+2026-11,Noreste,Nivel general,0.6,33.6,29.2
+2026-11,Noreste,Alimentos y bebidas no alcohólicas,-1.1,35.2,29.0
+2026-11,Noreste,Bebidas alcohólicas y tabaco,0.5,19.4,16.7
+2026-11,Noreste,Prendas de vestir y calzado,3.7,13.4,12.5
+2026-11,Noreste,"Vivienda, agua, electricidad, gas y otros combustibles",-0.2,68.4,62.4
+2026-11,Noreste,Equipamiento y mantenimiento del hogar,2.4,21.2,19.2
+2026-11,Noreste,Salud,1.8,30.7,28.6
+2026-11,Noreste,Transporte,1.1,24.1,19.8
+2026-11,Noreste,Comunicación,1.9,33.9,30.3
+2026-11,Noreste,Recreación y cultura,3.3,31.3,27.6
+2026-11,Noreste,Educación,1.8,48.3,51.4
+2026-11,Noreste,Restaurantes y hoteles,1.8,34.9,30.0
+2026-11,Noreste,Bienes y servicios varios,2.5,29.1,26.2
+2026-11,Noroeste,Nivel general,0.6,30.8,27.5
+2026-11,Noroeste,Alimentos y bebidas no alcohólicas,-0.7,30.9,26.5
+2026-11,Noroeste,Bebidas alcohólicas y tabaco,0.4,18.4,15.5
+2026-11,Noroeste,Prendas de vestir y calzado,1.0,10.5,9.7
+2026-11,Noroeste,"Vivienda, agua, electricidad, gas y otros combustibles",1.7,49.8,46.2
+2026-11,Noroeste,Equipamiento y mantenimiento del hogar,2.0,24.5,22.5
+2026-11,Noroeste,Salud,1.2,30.2,27.8
+2026-11,Noroeste,Transporte,1.0,34.6,28.7
+2026-11,Noroeste,Comunicación,1.9,34.4,30.8
+2026-11,Noroeste,Recreación y cultura,2.2,32.8,31.4
+2026-11,Noroeste,Educación,1.2,41.0,39.5
+2026-11,Noroeste,Restaurantes y hoteles,1.0,31.2,29.0
+2026-11,Noroeste,Bienes y servicios varios,1.1,27.1,24.5
+2026-11,Cuyo,Nivel general,1.6,31.4,27.7
+2026-11,Cuyo,Alimentos y bebidas no alcohólicas,-0.5,29.6,25.5
+2026-11,Cuyo,Bebidas alcohólicas y tabaco,0.8,19.7,16.5
+2026-11,Cuyo,Prendas de vestir y calzado,1.2,14.3,12.7
+2026-11,Cuyo,"Vivienda, agua, electricidad, gas y otros combustibles",7.0,55.4,51.6
+2026-11,Cuyo,Equipamiento y mantenimiento del hogar,3.2,24.2,21.3
+2026-11,Cuyo,Salud,1.9,30.8,28.5
+2026-11,Cuyo,Transporte,0.5,34.0,29.0
+2026-11,Cuyo,Comunicación,1.8,33.0,29.2
+2026-11,Cuyo,Recreación y cultura,3.5,31.9,28.5
+2026-11,Cuyo,Educación,2.3,38.0,35.8
+2026-11,Cuyo,Restaurantes y hoteles,1.6,28.4,22.9
+2026-11,Cuyo,Bienes y servicios varios,1.5,29.0,26.1
+2026-11,Patagonia,Nivel general,2.2,30.2,26.9
+2026-11,Patagonia,Alimentos y bebidas no alcohólicas,1.7,29.4,25.7
+2026-11,Patagonia,Bebidas alcohólicas y tabaco,1.0,20.8,18.1
+2026-11,Patagonia,Prendas de vestir y calzado,0.7,11.7,10.7
+2026-11,Patagonia,"Vivienda, agua, electricidad, gas y otros combustibles",4.6,52.1,47.9
+2026-11,Patagonia,Equipamiento y mantenimiento del hogar,1.7,19.4,18.2
+2026-11,Patagonia,Salud,2.7,33.6,31.4
+2026-11,Patagonia,Transporte,1.8,31.1,25.7
+2026-11,Patagonia,Comunicación,1.8,32.4,28.5
+2026-11,Patagonia,Recreación y cultura,3.1,28.0,25.6
+2026-11,Patagonia,Educación,1.4,36.5,35.1
+2026-11,Patagonia,Restaurantes y hoteles,1.2,27.9,25.5
+2026-11,Patagonia,Bienes y servicios varios,2.0,26.1,23.5

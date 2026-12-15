@@ -35,6 +35,7 @@ from datetime import datetime, timedelta, timezone
 
 AR = timezone(timedelta(hours=-3))          # Argentina no tiene horario de verano
 API = "https://api.indec.gob.ar/v1/"
+CSV = "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv"
 TOKEN = os.environ.get("INDEC_API_TOKEN", "").strip()
 WORKFLOW = "actualizar.yml"
 VIGIA = "vigilar-indec.yml"
@@ -88,8 +89,21 @@ def huella(tabla, filtros):
     return ultimo, sum(str(f["periodo"]) == ultimo for f in filas)
 
 
+def huella_csv():
+    """(fecha de modificación, tamaño) del CSV de series del IPC de la web del INDEC, que
+    scripts/actualizar.py usa cuando la API no responde. None si no se pudo consultar."""
+    req = urllib.request.Request(CSV, method="HEAD", headers={"User-Agent": "mecopol-dashboard (github actions)"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            fecha = r.headers.get("Last-Modified")
+            return (fecha, r.headers.get("Content-Length")) if fecha else None
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        print(f"  ⚠️ CSV del IPC: {e.__class__.__name__}")
+        return None
+
+
 def huellas():
-    return {t: huella(t, f) for t, f in TABLAS.items()}
+    return {**{t: huella(t, f) for t, f in TABLAS.items()}, "CSV del IPC": huella_csv()}
 
 
 def disparar(motivo):
@@ -163,7 +177,7 @@ def main():
                 continue
             if h != previa.get(t):
                 if previa.get(t) is not None:
-                    nuevas.append(f"{t} {previa[t][0]}→{h[0]} ({h[1]} filas)")
+                    nuevas.append(f"{t} {previa[t][0]}→{h[0]} ({h[1]})")
                 previa[t] = h
         if nuevas:
             disparar("; ".join(nuevas))

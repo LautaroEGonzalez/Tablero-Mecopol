@@ -9,6 +9,7 @@ Fuentes, en orden:
   1. API del INDEC (api.indec.gob.ar, beta desde nov-2026): el dato sale el mismo día
      del informe. Pide token: se lee de la variable de entorno INDEC_API_TOKEN (en la
      Action es un secreto del repositorio). Nunca se imprime ni se guarda.
+     Si no responde o le falta el mes, se completa con el CSV de series de la web del INDEC.
   2. API de Series de Tiempo (apis.datos.gob.ar): misma base dic-2016, con la historia
      larga, pero se atrasa días o semanas. Se usa para lo que la del INDEC no tenga.
 
@@ -22,6 +23,7 @@ mostrando los últimos datos buenos y GitHub avisa por mail.
 """
 
 import json
+import io
 import os
 import sys
 import time
@@ -63,6 +65,8 @@ SESION.headers["User-Agent"] = "mecopol-dashboard (github actions)"
 INDEC_API = "https://api.indec.gob.ar/v1/"          # la barra final es obligatoria
 INDEC_TOKEN = os.environ.get("INDEC_API_TOKEN", "").strip()
 MAPA_INDEC = {}    # id de datos.gob.ar -> (región, descripción) en la API del INDEC
+INDEC_CSV = "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv"
+_CSV = None
 _INDEC = None      # (región, descripción) -> serie de índices (base dic-2016 = 100)
 
 
@@ -90,18 +94,57 @@ def marcar_token_rechazado():
 
 
 def indec_ipc():
+    """Índices del IPC del INDEC: los de la API y, para lo que falte, los del CSV oficial.
+
+    Devuelve {(región, código): serie mensual}, o {} si no responde ninguno de los dos."""
+    global _INDEC
+    if _INDEC is None:
+        _INDEC = indec_ipc_api()
+        for clave, g in indec_csv().groupby("clave"):
+            s = g.set_index("fecha")["indice"].dropna()
+            _INDEC[clave] = _INDEC[clave].combine_first(s) if clave in _INDEC else s
+    return _INDEC
+
+
+def indec_csv():
+    """Series del IPC por divisiones que el INDEC publica en su web, con los índices completos.
+
+    Salen junto con el informe, sin token: cubren los días en que la API no responde o todavía no
+    cargó el mes. Devuelve columnas clave, fecha, indice, v_m y v_ia (vacío si no se pudo bajar)."""
+    global _CSV
+    if _CSV is not None:
+        return _CSV
+    _CSV = pd.DataFrame(columns=["clave", "fecha", "indice", "v_m", "v_ia"])
+    for i in range(3):
+        try:
+            resp = SESION.get(INDEC_CSV, timeout=60)
+            resp.raise_for_status()
+            df = pd.read_csv(io.BytesIO(resp.content), sep=";", encoding="latin-1", dtype=str)
+            df = df[df["Clasificador"].str.contains("divisiones", na=False)]
+            num = lambda c: pd.to_numeric(df[c].str.replace(",", "."), errors="coerce")
+            _CSV = pd.DataFrame({"clave": [clave_indec(g, c) for g, c in zip(df["Region"], df["Codigo"])],
+                                 "fecha": pd.to_datetime(df["Periodo"] + "01", format="%Y%m%d"),
+                                 "indice": num("Indice_IPC"), "v_m": num("v_m_IPC"), "v_ia": num("v_i_a_IPC")})
+            print(f"📄 CSV del INDEC: {_CSV['clave'].nunique()} series del IPC, hasta {etiqueta(_CSV['fecha'].max())}")
+            break
+        except (requests.RequestException, ValueError, KeyError) as e:
+            print(f"  ⚠️ CSV del INDEC: {e.__class__.__name__} (intento {i + 1})")
+            time.sleep(5 * (i + 1))
+    else:
+        print("::warning::No se pudo bajar el CSV de series del IPC de la web del INDEC.")
+    return _CSV
+
+
+def indec_ipc_api():
     """Índices del IPC (nivel general y 12 divisiones, 7 regiones) desde la API del INDEC.
 
     Devuelve {(región, descripción): serie mensual}. Si no hay token o la API falla,
-    devuelve {} y todo sale de datos.gob.ar como antes.
+    devuelve {}.
     """
-    global _INDEC
-    if _INDEC is not None:
-        return _INDEC
-    _INDEC = {}
+    series = {}
     if not INDEC_TOKEN:
-        print("ℹ️ Sin INDEC_API_TOKEN: se usa solo datos.gob.ar")
-        return _INDEC
+        print("ℹ️ Sin INDEC_API_TOKEN: no se usa la API del INDEC")
+        return series
     cab = {"Authorization": f"Bearer {INDEC_TOKEN}", "Accept": "application/json"}
     filas, offset = [], 0
     try:
@@ -131,14 +174,14 @@ def indec_ipc():
                 break
             offset += 1000
     except (RuntimeError, ValueError) as e:
-        print(f"::warning::API del INDEC: {e}. Se usa datos.gob.ar.")
-        return _INDEC
+        print(f"::warning::API del INDEC: {e}. Se usan el CSV del INDEC y datos.gob.ar.")
+        return series
     num = lambda v: float(str(v).replace(".", "").replace(",", ".")) if isinstance(v, str) and "," in v else (
         float(v) if v not in (None, "") else np.nan)
     df = pd.DataFrame(filas)
     if df.empty:
-        print("::warning::API del INDEC: no devolvió filas del IPC. Se usa datos.gob.ar.")
-        return _INDEC
+        print("::warning::API del INDEC: no devolvió filas del IPC. Se usan el CSV del INDEC y datos.gob.ar.")
+        return series
     df["fecha"] = pd.to_datetime(df["periodo"].astype(str) + "01", format="%Y%m%d")
     df["valor"] = df["valor"].map(num)
     # Clave por región y código COICOP (no por nombre): el INDEC a veces carga un mes
@@ -146,15 +189,15 @@ def indec_ipc():
     df["clave"] = [clave_indec(r, c) for r, c in zip(df["region"], df["codigo"])]
     for clave, g in df.groupby("clave"):
         s = g.groupby("fecha")["valor"].last().sort_index()   # si hay dos etiquetas, una sola serie
-        _INDEC[clave] = s
+        series[clave] = s
     ult = df["fecha"].max()
-    atrasadas = sorted(f"{k[0]}|{k[1]} ({etiqueta(v.index.max())})" for k, v in _INDEC.items() if v.index.max() < ult)
-    print(f"🆕 API del INDEC: {len(df)} índices, {len(_INDEC)} series, "
+    atrasadas = sorted(f"{k[0]}|{k[1]} ({etiqueta(v.index.max())})" for k, v in series.items() if v.index.max() < ult)
+    print(f"🆕 API del INDEC: {len(df)} índices, {len(series)} series, "
           f"de {etiqueta(df['fecha'].min())} a {etiqueta(ult)}")
     if atrasadas:
         print(f"   ⚠️ series sin {etiqueta(ult)} en la API del INDEC: {', '.join(atrasadas[:12])}"
               f"{' …' if len(atrasadas) > 12 else ''}")
-    return _INDEC
+    return series
 
 
 def clave_indec(region, codigo_o_nombre):
@@ -898,7 +941,7 @@ def calcular():
         "regiones": por_region,
         "poder_compra": poder_compra,
         "fuentes": {"nivel_general": IPC_NAC, "divisiones": ids_div,
-                    "api": "INDEC (api.indec.gob.ar) y datos.gob.ar" if _INDEC else "datos.gob.ar"},
+                    "api": "INDEC y datos.gob.ar" if _INDEC else "datos.gob.ar"},
     }
 
     return datos
@@ -958,7 +1001,7 @@ def completar_divisiones(datos):
     if not P or not PUBLICADO_DIV.exists():
         return datos
     tab = pd.read_csv(PUBLICADO_DIV, dtype={"mes": str})
-    cad = lambda previo, m: r(((1 + previo / 100) * (1 + m / 100) - 1) * 100, 1)
+    cad = lambda previo, m: None if previo is None else r(((1 + previo / 100) * (1 + m / 100) - 1) * 100, 1)
     rubros = [x["rubro"] for x in datos["rubros"]]
     RG = (datos.get("regiones") or {}).get("regiones", [])
     for info in P["meses"]:
@@ -999,7 +1042,17 @@ def completar_divisiones(datos):
 
 def indec_variaciones():
     """Variaciones oficiales del IPC (mensual, interanual, acumulada del año), con el decimal
-    que publica el INDEC. Devuelve {(clave_indec, tipo): serie} o {} si no hay API."""
+    que publica el INDEC. Devuelve {(clave_indec, tipo): serie}. Lo que no esté en la API sale
+    del CSV oficial, que no trae la acumulada del año (queda la calculada)."""
+    out = indec_variaciones_api()
+    for clave, g in indec_csv().groupby("clave"):
+        for tipo in ("v_m", "v_ia"):
+            s = g.set_index("fecha")[tipo].dropna()
+            out[(clave, tipo)] = out[(clave, tipo)].combine_first(s) if (clave, tipo) in out else s
+    return out
+
+
+def indec_variaciones_api():
     if not INDEC_TOKEN:
         return {}
     try:
@@ -1088,7 +1141,14 @@ def main():
         if datos.get("parcial"):
             print("   (se conserva el tablero tal como estaba)")
     datos = completar_con_publicado(datos)
-    datos = completar_divisiones(datos)
+    previo = json.loads(previo_txt) if previo_txt else {}
+    mes_previo = previo.get("ultimo_mes", "")
+    if mes_previo > datos["ultimo_mes"] or (
+            mes_previo == datos["ultimo_mes"] and datos.get("parcial") and not previo.get("parcial")):
+        print(f"::warning::Las fuentes traen menos que lo publicado ({mes_previo}): se conserva el tablero.")
+        datos = dict(previo)
+    else:
+        datos = completar_divisiones(datos)
     datos = sumar_dato_del_mes(datos)
 
     # Si los números no cambiaron, no se reescribe el archivo: así la Action

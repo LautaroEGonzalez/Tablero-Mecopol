@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15T19:41+00:00",
+ "actualizado": "2026-12-15T20:03+00:00",
  "ultimo_mes": "2026-11",
  "inicio": "2023-11",
  "fin_mandato": "2027-11",
@@ -11,7 +11,7 @@
   "interanual": 31.9,
   "interanual_previo": 33.1,
   "acum_anio": 28.3,
-  "acum_gobierno": 360.8,
+  "acum_gobierno": 361.0,
   "promedio_mensual": 4.34
  },
  "serie": [
@@ -297,9 +297,11 @@
   },
   {
    "fecha": "2026-11",
-   "mensual": 1.5,
+   "mensual": 1.52,
    "interanual": 31.9,
-   "acumulada": 360.8
+   "acumulada": 361.0,
+   "mensual_ind": 1.5,
+   "interanual_ind": 31.9
   }
  ],
  "hitos": {
@@ -318,106 +320,106 @@
  "rubros": [
   {
    "rubro": "Alimentos y bebidas no alcohólicas",
-   "mensual": 2.0,
-   "interanual": 34.6,
-   "acum_gobierno": 324.1,
-   "relativo": -6.6
+   "mensual": 0.1,
+   "interanual": 31.1,
+   "acum_gobierno": 324.4,
+   "relativo": -7.9
   },
   {
    "rubro": "Bebidas alcohólicas y tabaco",
-   "mensual": 0.8,
-   "interanual": 20.6,
-   "acum_gobierno": 293.4,
-   "relativo": -13.4
+   "mensual": 0.6,
+   "interanual": 19.9,
+   "acum_gobierno": 295.9,
+   "relativo": -14.1
   },
   {
    "rubro": "Prendas de vestir y calzado",
-   "mensual": 2.2,
-   "interanual": 10.0,
-   "acum_gobierno": 170.1,
-   "relativo": -40.5
+   "mensual": 1.4,
+   "interanual": 11.0,
+   "acum_gobierno": 173.8,
+   "relativo": -40.6
   },
   {
    "rubro": "Vivienda, agua, electricidad, gas y otros combustibles",
-   "mensual": 4.2,
-   "interanual": 51.1,
-   "acum_gobierno": 693.1,
-   "relativo": 74.7
+   "mensual": 3.5,
+   "interanual": 51.3,
+   "acum_gobierno": 720.9,
+   "relativo": 78.1
   },
   {
    "rubro": "Equipamiento y mantenimiento del hogar",
-   "mensual": 1.4,
-   "interanual": 23.5,
-   "acum_gobierno": 246.4,
-   "relativo": -23.7
+   "mensual": 2.6,
+   "interanual": 25.2,
+   "acum_gobierno": 255.3,
+   "relativo": -22.9
   },
   {
    "rubro": "Salud",
-   "mensual": 1.7,
-   "interanual": 33.1,
-   "acum_gobierno": 374.2,
-   "relativo": 4.4
+   "mensual": 2.0,
+   "interanual": 32.6,
+   "acum_gobierno": 383.7,
+   "relativo": 4.9
   },
   {
    "rubro": "Transporte",
-   "mensual": 2.1,
-   "interanual": 34.4,
-   "acum_gobierno": 418.1,
+   "mensual": 1.5,
+   "interanual": 32.4,
+   "acum_gobierno": 426.0,
    "relativo": 14.1
   },
   {
    "rubro": "Comunicación",
-   "mensual": 2.0,
-   "interanual": 36.9,
-   "acum_gobierno": 476.8,
-   "relativo": 27.0
+   "mensual": 2.1,
+   "interanual": 36.1,
+   "acum_gobierno": 488.9,
+   "relativo": 27.7
   },
   {
    "rubro": "Recreación y cultura",
-   "mensual": 3.3,
-   "interanual": 34.3,
-   "acum_gobierno": 322.4,
-   "relativo": -7.0
+   "mensual": 2.7,
+   "interanual": 34.7,
+   "acum_gobierno": 333.9,
+   "relativo": -5.9
   },
   {
    "rubro": "Educación",
-   "mensual": 1.3,
-   "interanual": 39.4,
-   "acum_gobierno": 491.9,
-   "relativo": 30.4
+   "mensual": 1.8,
+   "interanual": 38.8,
+   "acum_gobierno": 502.5,
+   "relativo": 30.7
   },
   {
    "rubro": "Restaurantes y hoteles",
-   "mensual": 1.5,
-   "interanual": 33.6,
-   "acum_gobierno": 394.6,
-   "relativo": 8.9
+   "mensual": 1.7,
+   "interanual": 32.6,
+   "acum_gobierno": 402.9,
+   "relativo": 9.1
   },
   {
    "rubro": "Bienes y servicios varios",
-   "mensual": 2.3,
-   "interanual": 32.3,
-   "acum_gobierno": 443.9,
-   "relativo": 19.8
+   "mensual": 1.9,
+   "interanual": 31.4,
+   "acum_gobierno": 454.0,
+   "relativo": 20.2
   }
  ],
  "reponderado": {
   "resumen": {
    "mensual": {
-    "oficial": 2.2,
-    "reponderado": 2.3
+    "oficial": 1.5,
+    "reponderado": 1.7
    },
    "interanual": {
-    "oficial": 33.1,
-    "reponderado": 34.4
+    "oficial": 31.9,
+    "reponderado": 33.3
    },
    "acum_anio": {
-    "oficial": 26.3,
-    "reponderado": 27.3
+    "oficial": 28.3,
+    "reponderado": 29.5
    },
    "acum_gobierno": {
-    "oficial": 354.0,
-    "reponderado": 375.6
+    "oficial": 361.0,
+    "reponderado": 383.7
    }
   },
   "anios": {
@@ -1032,23 +1034,36 @@
      "interanual": 34.4,
      "acumulada": 375.6
     }
+   },
+   {
+    "fecha": "2026-11",
+    "oficial": {
+     "mensual": 1.5,
+     "interanual": 31.9,
+     "acumulada": 361.0
+    },
+    "reponderado": {
+     "mensual": 1.7,
+     "interanual": 33.3,
+     "acumulada": 383.7
+    }
    }
   ],
   "variantes": {
    "mixta": {
-    "acum_gobierno": 375.6,
-    "interanual": 34.4,
-    "mensual": 2.3
+    "acum_gobierno": 383.7,
+    "interanual": 33.3,
+    "mensual": 1.7
    },
    "cantidades_fijas": {
-    "acum_gobierno": 370.5,
-    "interanual": 34.3,
-    "mensual": 2.3
+    "acum_gobierno": 378.3,
+    "interanual": 33.1,
+    "mensual": 1.7
    },
    "participaciones_fijas": {
-    "acum_gobierno": 401.6,
-    "interanual": 36.3,
-    "mensual": 2.5
+    "acum_gobierno": 411.2,
+    "interanual": 35.3,
+    "mensual": 1.9
    },
    "grupo_cantidades": [
     "Vivienda, agua, electricidad, gas y otros combustibles",
@@ -1063,7 +1078,7 @@
     "engho_2017_18": 22.7,
     "mixta_inicio": 25.3,
     "efectivo_inicio": 27.8,
-    "efectivo_mes": 25.0,
+    "efectivo_mes": 24.6,
     "relativo_encuesta_a_inicio": 17.0
    },
    {
@@ -1090,7 +1105,7 @@
     "engho_2017_18": 14.5,
     "mixta_inicio": 8.2,
     "efectivo_inicio": 8.2,
-    "efectivo_mes": 13.9,
+    "efectivo_mes": 14.1,
     "relativo_encuesta_a_inicio": -45.7
    },
    {
@@ -1099,7 +1114,7 @@
     "engho_2017_18": 5.4,
     "mixta_inicio": 6.0,
     "efectivo_inicio": 6.2,
-    "efectivo_mes": 4.5,
+    "efectivo_mes": 4.6,
     "relativo_encuesta_a_inicio": 9.4
    },
    {
@@ -1135,7 +1150,7 @@
     "engho_2017_18": 8.6,
     "mixta_inicio": 9.6,
     "efectivo_inicio": 9.0,
-    "efectivo_mes": 8.1,
+    "efectivo_mes": 8.2,
     "relativo_encuesta_a_inicio": 0.3
    },
    {
@@ -1259,10 +1274,10 @@
    {
     "region": "GBA",
     "peso": 44.7,
-    "mensual": 2.0,
-    "interanual": 33.0,
-    "acum_anio": 26.3,
-    "acum_gobierno": 362.1,
+    "mensual": 1.8,
+    "interanual": 32.1,
+    "acum_anio": 28.5,
+    "acum_gobierno": 370.3,
     "serie_mensual": [
      {
       "fecha": "2023-12",
@@ -1403,6 +1418,10 @@
      {
       "fecha": "2026-10",
       "valor": 1.98
+     },
+     {
+      "fecha": "2026-11",
+      "valor": 1.76
      }
     ],
     "ponderaciones": {
@@ -1421,74 +1440,74 @@
     },
     "rubros": {
      "Alimentos y bebidas no alcohólicas": {
-      "mensual": 1.9,
-      "interanual": 33.9,
-      "acum_gobierno": 328.0
+      "mensual": 0.2,
+      "interanual": 30.5,
+      "acum_gobierno": 328.9
      },
      "Bebidas alcohólicas y tabaco": {
-      "mensual": 0.9,
-      "interanual": 21.0,
-      "acum_gobierno": 307.6
+      "mensual": 0.7,
+      "interanual": 20.5,
+      "acum_gobierno": 310.6
      },
      "Prendas de vestir y calzado": {
-      "mensual": 3.4,
-      "interanual": 9.4,
-      "acum_gobierno": 167.5
+      "mensual": 1.5,
+      "interanual": 10.7,
+      "acum_gobierno": 171.4
      },
      "Vivienda, agua, electricidad, gas y otros combustibles": {
-      "mensual": 3.1,
-      "interanual": 46.3,
-      "acum_gobierno": 622.0
+      "mensual": 3.0,
+      "interanual": 45.9,
+      "acum_gobierno": 643.4
      },
      "Equipamiento y mantenimiento del hogar": {
-      "mensual": 1.4,
-      "interanual": 24.0,
-      "acum_gobierno": 242.4
+      "mensual": 2.9,
+      "interanual": 26.2,
+      "acum_gobierno": 252.2
      },
      "Salud": {
-      "mensual": 1.5,
-      "interanual": 33.9,
-      "acum_gobierno": 381.2
+      "mensual": 2.4,
+      "interanual": 33.8,
+      "acum_gobierno": 393.0
      },
      "Transporte": {
-      "mensual": 2.2,
-      "interanual": 35.5,
-      "acum_gobierno": 467.5
+      "mensual": 1.9,
+      "interanual": 34.3,
+      "acum_gobierno": 478.4
      },
      "Comunicación": {
-      "mensual": 2.1,
-      "interanual": 38.4,
-      "acum_gobierno": 497.7
+      "mensual": 2.3,
+      "interanual": 37.8,
+      "acum_gobierno": 511.5
      },
      "Recreación y cultura": {
-      "mensual": 2.6,
-      "interanual": 33.6,
-      "acum_gobierno": 323.8
+      "mensual": 2.8,
+      "interanual": 33.8,
+      "acum_gobierno": 335.7
      },
      "Educación": {
-      "mensual": 1.1,
-      "interanual": 40.5,
-      "acum_gobierno": 443.6
+      "mensual": 1.9,
+      "interanual": 38.9,
+      "acum_gobierno": 454.0
      },
      "Restaurantes y hoteles": {
-      "mensual": 0.9,
-      "interanual": 33.3,
-      "acum_gobierno": 389.1
+      "mensual": 2.3,
+      "interanual": 32.8,
+      "acum_gobierno": 400.2
      },
      "Bienes y servicios varios": {
-      "mensual": 2.4,
-      "interanual": 35.2,
-      "acum_gobierno": 455.9
+      "mensual": 1.8,
+      "interanual": 34.3,
+      "acum_gobierno": 466.1
      }
     }
    },
    {
     "region": "Pampeana",
     "peso": 34.2,
-    "mensual": 2.6,
-    "interanual": 33.4,
-    "acum_anio": 26.5,
-    "acum_gobierno": 348.2,
+    "mensual": 1.4,
+    "interanual": 32.0,
+    "acum_anio": 28.3,
+    "acum_gobierno": 354.6,
     "serie_mensual": [
      {
       "fecha": "2023-12",
@@ -1629,6 +1648,10 @@
      {
       "fecha": "2026-10",
       "valor": 2.57
+     },
+     {
+      "fecha": "2026-11",
+      "valor": 1.41
      }
     ],
     "ponderaciones": {
@@ -1647,74 +1670,74 @@
     },
     "rubros": {
      "Alimentos y bebidas no alcohólicas": {
-      "mensual": 2.1,
-      "interanual": 35.2,
-      "acum_gobierno": 324.5
+      "mensual": 0.1,
+      "interanual": 31.7,
+      "acum_gobierno": 324.8
      },
      "Bebidas alcohólicas y tabaco": {
-      "mensual": 0.9,
-      "interanual": 20.2,
-      "acum_gobierno": 287.4
+      "mensual": 0.5,
+      "interanual": 19.5,
+      "acum_gobierno": 289.4
      },
      "Prendas de vestir y calzado": {
-      "mensual": 1.2,
-      "interanual": 10.3,
-      "acum_gobierno": 168.1
+      "mensual": 1.1,
+      "interanual": 10.5,
+      "acum_gobierno": 171.1
      },
      "Vivienda, agua, electricidad, gas y otros combustibles": {
-      "mensual": 6.4,
-      "interanual": 53.9,
-      "acum_gobierno": 741.6
+      "mensual": 4.6,
+      "interanual": 55.6,
+      "acum_gobierno": 780.6
      },
      "Equipamiento y mantenimiento del hogar": {
-      "mensual": 1.6,
-      "interanual": 24.0,
-      "acum_gobierno": 258.3
+      "mensual": 2.3,
+      "interanual": 25.6,
+      "acum_gobierno": 266.6
      },
      "Salud": {
-      "mensual": 2.0,
-      "interanual": 33.0,
-      "acum_gobierno": 375.0
+      "mensual": 1.6,
+      "interanual": 32.0,
+      "acum_gobierno": 382.4
      },
      "Transporte": {
-      "mensual": 2.0,
-      "interanual": 33.0,
-      "acum_gobierno": 372.2
+      "mensual": 1.3,
+      "interanual": 30.8,
+      "acum_gobierno": 378.5
      },
      "Comunicación": {
       "mensual": 1.9,
-      "interanual": 36.3,
-      "acum_gobierno": 460.4
+      "interanual": 35.4,
+      "acum_gobierno": 471.2
      },
      "Recreación y cultura": {
-      "mensual": 4.9,
-      "interanual": 38.3,
-      "acum_gobierno": 337.3
+      "mensual": 2.4,
+      "interanual": 37.9,
+      "acum_gobierno": 348.0
      },
      "Educación": {
       "mensual": 1.7,
-      "interanual": 36.7,
-      "acum_gobierno": 492.3
+      "interanual": 37.2,
+      "acum_gobierno": 502.6
      },
      "Restaurantes y hoteles": {
-      "mensual": 2.4,
-      "interanual": 35.7,
-      "acum_gobierno": 399.5
+      "mensual": 1.2,
+      "interanual": 33.6,
+      "acum_gobierno": 405.3
      },
      "Bienes y servicios varios": {
-      "mensual": 2.3,
-      "interanual": 30.7,
-      "acum_gobierno": 440.8
+      "mensual": 2.0,
+      "interanual": 30.1,
+      "acum_gobierno": 451.7
      }
     }
    },
    {
     "region": "Noreste",
     "peso": 4.5,
-    "mensual": 1.5,
-    "interanual": 35.9,
-    "acum_anio": 28.4,
-    "acum_gobierno": 332.9,
+    "mensual": 0.6,
+    "interanual": 33.6,
+    "acum_anio": 29.2,
+    "acum_gobierno": 335.6,
     "serie_mensual": [
      {
       "fecha": "2023-12",
@@ -1855,6 +1878,10 @@
      {
       "fecha": "2026-10",
       "valor": 1.46
+     },
+     {
+      "fecha": "2026-11",
+      "valor": 0.63
      }
     ],
     "ponderaciones": {
@@ -1873,74 +1900,74 @@
     },
     "rubros": {
      "Alimentos y bebidas no alcohólicas": {
-      "mensual": 2.3,
-      "interanual": 41.0,
-      "acum_gobierno": 305.2
+      "mensual": -1.1,
+      "interanual": 35.2,
+      "acum_gobierno": 300.8
      },
      "Bebidas alcohólicas y tabaco": {
-      "mensual": 0.9,
-      "interanual": 19.8,
-      "acum_gobierno": 249.3
+      "mensual": 0.5,
+      "interanual": 19.4,
+      "acum_gobierno": 251.1
      },
      "Prendas de vestir y calzado": {
-      "mensual": 1.4,
-      "interanual": 9.7,
-      "acum_gobierno": 172.3
+      "mensual": 3.7,
+      "interanual": 13.4,
+      "acum_gobierno": 182.4
      },
      "Vivienda, agua, electricidad, gas y otros combustibles": {
-      "mensual": -0.9,
-      "interanual": 71.8,
-      "acum_gobierno": 782.5
+      "mensual": -0.2,
+      "interanual": 68.4,
+      "acum_gobierno": 781.0
      },
      "Equipamiento y mantenimiento del hogar": {
-      "mensual": 1.0,
-      "interanual": 20.0,
-      "acum_gobierno": 208.8
+      "mensual": 2.4,
+      "interanual": 21.2,
+      "acum_gobierno": 216.1
      },
      "Salud": {
       "mensual": 1.8,
-      "interanual": 31.1,
-      "acum_gobierno": 346.2
+      "interanual": 30.7,
+      "acum_gobierno": 354.3
      },
      "Transporte": {
-      "mensual": 1.4,
-      "interanual": 26.8,
-      "acum_gobierno": 383.5
+      "mensual": 1.1,
+      "interanual": 24.1,
+      "acum_gobierno": 388.6
      },
      "Comunicación": {
-      "mensual": 1.8,
-      "interanual": 35.1,
-      "acum_gobierno": 457.9
+      "mensual": 1.9,
+      "interanual": 33.9,
+      "acum_gobierno": 468.3
      },
      "Recreación y cultura": {
-      "mensual": 1.7,
-      "interanual": 29.4,
-      "acum_gobierno": 296.9
+      "mensual": 3.3,
+      "interanual": 31.3,
+      "acum_gobierno": 310.2
      },
      "Educación": {
-      "mensual": 1.6,
-      "interanual": 47.1,
-      "acum_gobierno": 638.0
+      "mensual": 1.8,
+      "interanual": 48.3,
+      "acum_gobierno": 651.2
      },
      "Restaurantes y hoteles": {
-      "mensual": 1.6,
-      "interanual": 36.9,
-      "acum_gobierno": 384.1
+      "mensual": 1.8,
+      "interanual": 34.9,
+      "acum_gobierno": 392.8
      },
      "Bienes y servicios varios": {
-      "mensual": 2.2,
-      "interanual": 27.8,
-      "acum_gobierno": 386.9
+      "mensual": 2.5,
+      "interanual": 29.1,
+      "acum_gobierno": 398.9
      }
     }
    },
    {
     "region": "Noroeste",
     "peso": 6.9,
-    "mensual": 1.7,
-    "interanual": 33.0,
-    "acum_anio": 26.7,
-    "acum_gobierno": 343.5,
+    "mensual": 0.6,
+    "interanual": 30.8,
+    "acum_anio": 27.5,
+    "acum_gobierno": 346.2,
     "serie_mensual": [
      {
       "fecha": "2023-12",
@@ -2081,6 +2108,10 @@
      {
       "fecha": "2026-10",
       "valor": 1.66
+     },
+     {
+      "fecha": "2026-11",
+      "valor": 0.62
      }
     ],
     "ponderaciones": {
@@ -2099,74 +2130,74 @@
     },
     "rubros": {
      "Alimentos y bebidas no alcohólicas": {
-      "mensual": 1.8,
-      "interanual": 36.2,
-      "acum_gobierno": 312.5
+      "mensual": -0.7,
+      "interanual": 30.9,
+      "acum_gobierno": 309.7
      },
      "Bebidas alcohólicas y tabaco": {
-      "mensual": 0.5,
-      "interanual": 19.2,
-      "acum_gobierno": 263.9
+      "mensual": 0.4,
+      "interanual": 18.4,
+      "acum_gobierno": 265.5
      },
      "Prendas de vestir y calzado": {
-      "mensual": 1.3,
-      "interanual": 10.6,
-      "acum_gobierno": 170.2
+      "mensual": 1.0,
+      "interanual": 10.5,
+      "acum_gobierno": 172.9
      },
      "Vivienda, agua, electricidad, gas y otros combustibles": {
-      "mensual": 2.4,
-      "interanual": 52.2,
-      "acum_gobierno": 780.7
+      "mensual": 1.7,
+      "interanual": 49.8,
+      "acum_gobierno": 795.4
      },
      "Equipamiento y mantenimiento del hogar": {
-      "mensual": 1.4,
-      "interanual": 23.4,
-      "acum_gobierno": 240.0
+      "mensual": 2.0,
+      "interanual": 24.5,
+      "acum_gobierno": 246.9
      },
      "Salud": {
-      "mensual": 1.6,
-      "interanual": 31.9,
-      "acum_gobierno": 358.3
+      "mensual": 1.2,
+      "interanual": 30.2,
+      "acum_gobierno": 364.0
      },
      "Transporte": {
-      "mensual": 1.5,
-      "interanual": 36.6,
-      "acum_gobierno": 428.3
+      "mensual": 1.0,
+      "interanual": 34.6,
+      "acum_gobierno": 433.8
      },
      "Comunicación": {
-      "mensual": 2.1,
-      "interanual": 35.2,
-      "acum_gobierno": 443.3
+      "mensual": 1.9,
+      "interanual": 34.4,
+      "acum_gobierno": 453.7
      },
      "Recreación y cultura": {
-      "mensual": 2.3,
-      "interanual": 31.0,
-      "acum_gobierno": 318.2
+      "mensual": 2.2,
+      "interanual": 32.8,
+      "acum_gobierno": 327.6
      },
      "Educación": {
-      "mensual": 1.1,
-      "interanual": 41.2,
-      "acum_gobierno": 691.5
+      "mensual": 1.2,
+      "interanual": 41.0,
+      "acum_gobierno": 700.7
      },
      "Restaurantes y hoteles": {
-      "mensual": 0.9,
-      "interanual": 30.2,
-      "acum_gobierno": 394.3
+      "mensual": 1.0,
+      "interanual": 31.2,
+      "acum_gobierno": 399.5
      },
      "Bienes y servicios varios": {
-      "mensual": 1.9,
-      "interanual": 29.2,
-      "acum_gobierno": 404.7
+      "mensual": 1.1,
+      "interanual": 27.1,
+      "acum_gobierno": 410.0
      }
     }
    },
    {
     "region": "Cuyo",
     "peso": 5.2,
-    "mensual": 2.3,
-    "interanual": 33.0,
-    "acum_anio": 25.6,
-    "acum_gobierno": 350.4,
+    "mensual": 1.6,
+    "interanual": 31.4,
+    "acum_anio": 27.7,
+    "acum_gobierno": 357.7,
     "serie_mensual": [
      {
       "fecha": "2023-12",
@@ -2307,6 +2338,10 @@
      {
       "fecha": "2026-10",
       "valor": 2.3
+     },
+     {
+      "fecha": "2026-11",
+      "valor": 1.62
      }
     ],
     "ponderaciones": {
@@ -2325,74 +2360,74 @@
     },
     "rubros": {
      "Alimentos y bebidas no alcohólicas": {
-      "mensual": 2.6,
-      "interanual": 34.6,
-      "acum_gobierno": 315.8
+      "mensual": -0.5,
+      "interanual": 29.6,
+      "acum_gobierno": 313.8
      },
      "Bebidas alcohólicas y tabaco": {
-      "mensual": 0.4,
-      "interanual": 20.4,
-      "acum_gobierno": 275.9
+      "mensual": 0.8,
+      "interanual": 19.7,
+      "acum_gobierno": 279.1
      },
      "Prendas de vestir y calzado": {
-      "mensual": 0.7,
-      "interanual": 13.6,
-      "acum_gobierno": 186.7
+      "mensual": 1.2,
+      "interanual": 14.3,
+      "acum_gobierno": 190.1
      },
      "Vivienda, agua, electricidad, gas y otros combustibles": {
-      "mensual": 6.6,
-      "interanual": 52.1,
-      "acum_gobierno": 721.4
+      "mensual": 7.0,
+      "interanual": 55.4,
+      "acum_gobierno": 778.7
      },
      "Equipamiento y mantenimiento del hogar": {
-      "mensual": 1.0,
-      "interanual": 21.7,
-      "acum_gobierno": 251.7
+      "mensual": 3.2,
+      "interanual": 24.2,
+      "acum_gobierno": 262.8
      },
      "Salud": {
       "mensual": 1.9,
-      "interanual": 31.2,
-      "acum_gobierno": 346.3
+      "interanual": 30.8,
+      "acum_gobierno": 354.8
      },
      "Transporte": {
-      "mensual": 1.6,
-      "interanual": 39.4,
-      "acum_gobierno": 421.9
+      "mensual": 0.5,
+      "interanual": 34.0,
+      "acum_gobierno": 424.6
      },
      "Comunicación": {
-      "mensual": 1.6,
-      "interanual": 33.7,
-      "acum_gobierno": 467.5
+      "mensual": 1.8,
+      "interanual": 33.0,
+      "acum_gobierno": 477.9
      },
      "Recreación y cultura": {
-      "mensual": 2.0,
-      "interanual": 29.6,
-      "acum_gobierno": 297.3
+      "mensual": 3.5,
+      "interanual": 31.9,
+      "acum_gobierno": 311.3
      },
      "Educación": {
-      "mensual": 1.8,
-      "interanual": 37.1,
-      "acum_gobierno": 472.5
+      "mensual": 2.3,
+      "interanual": 38.0,
+      "acum_gobierno": 485.7
      },
      "Restaurantes y hoteles": {
-      "mensual": 0.5,
-      "interanual": 28.6,
-      "acum_gobierno": 385.7
+      "mensual": 1.6,
+      "interanual": 28.4,
+      "acum_gobierno": 393.3
      },
      "Bienes y servicios varios": {
-      "mensual": 1.7,
-      "interanual": 30.3,
-      "acum_gobierno": 454.8
+      "mensual": 1.5,
+      "interanual": 29.0,
+      "acum_gobierno": 462.9
      }
     }
    },
    {
     "region": "Patagonia",
     "peso": 4.6,
-    "mensual": 2.5,
-    "interanual": 30.4,
-    "acum_anio": 24.2,
-    "acum_gobierno": 361.4,
+    "mensual": 2.2,
+    "interanual": 30.2,
+    "acum_anio": 26.9,
+    "acum_gobierno": 371.3,
     "serie_mensual": [
      {
       "fecha": "2023-12",
@@ -2533,6 +2568,10 @@
      {
       "fecha": "2026-10",
       "valor": 2.49
+     },
+     {
+      "fecha": "2026-11",
+      "valor": 2.16
      }
     ],
     "ponderaciones": {
@@ -2551,64 +2590,64 @@
     },
     "rubros": {
      "Alimentos y bebidas no alcohólicas": {
-      "mensual": 1.6,
-      "interanual": 30.0,
-      "acum_gobierno": 329.0
+      "mensual": 1.7,
+      "interanual": 29.4,
+      "acum_gobierno": 336.3
      },
      "Bebidas alcohólicas y tabaco": {
-      "mensual": 0.3,
-      "interanual": 21.3,
-      "acum_gobierno": 317.6
+      "mensual": 1.0,
+      "interanual": 20.8,
+      "acum_gobierno": 321.6
      },
      "Prendas de vestir y calzado": {
-      "mensual": 0.6,
-      "interanual": 10.4,
-      "acum_gobierno": 195.6
+      "mensual": 0.7,
+      "interanual": 11.7,
+      "acum_gobierno": 197.6
      },
      "Vivienda, agua, electricidad, gas y otros combustibles": {
-      "mensual": 7.1,
-      "interanual": 52.2,
-      "acum_gobierno": 819.9
+      "mensual": 4.6,
+      "interanual": 52.1,
+      "acum_gobierno": 862.6
      },
      "Equipamiento y mantenimiento del hogar": {
-      "mensual": 1.5,
-      "interanual": 19.7,
-      "acum_gobierno": 242.9
+      "mensual": 1.7,
+      "interanual": 19.4,
+      "acum_gobierno": 248.8
      },
      "Salud": {
-      "mensual": 1.9,
-      "interanual": 33.5,
-      "acum_gobierno": 393.8
+      "mensual": 2.7,
+      "interanual": 33.6,
+      "acum_gobierno": 407.0
      },
      "Transporte": {
-      "mensual": 2.8,
-      "interanual": 32.8,
-      "acum_gobierno": 371.9
+      "mensual": 1.8,
+      "interanual": 31.1,
+      "acum_gobierno": 380.4
      },
      "Comunicación": {
-      "mensual": 1.5,
-      "interanual": 34.0,
-      "acum_gobierno": 475.9
+      "mensual": 1.8,
+      "interanual": 32.4,
+      "acum_gobierno": 486.2
      },
      "Recreación y cultura": {
-      "mensual": 1.6,
-      "interanual": 26.4,
-      "acum_gobierno": 261.1
+      "mensual": 3.1,
+      "interanual": 28.0,
+      "acum_gobierno": 272.3
      },
      "Educación": {
-      "mensual": 0.9,
-      "interanual": 37.4,
-      "acum_gobierno": 709.5
+      "mensual": 1.4,
+      "interanual": 36.5,
+      "acum_gobierno": 720.7
      },
      "Restaurantes y hoteles": {
-      "mensual": 2.3,
-      "interanual": 29.1,
-      "acum_gobierno": 434.4
+      "mensual": 1.2,
+      "interanual": 27.9,
+      "acum_gobierno": 440.8
      },
      "Bienes y servicios varios": {
-      "mensual": 1.6,
-      "interanual": 26.7,
-      "acum_gobierno": 464.3
+      "mensual": 2.0,
+      "interanual": 26.1,
+      "acum_gobierno": 475.7
      }
     }
    }
@@ -3692,27 +3731,8 @@
    "Restaurantes y hoteles": "146.3_IRESTAUNAL_DICI_M_33",
    "Bienes y servicios varios": "146.3_IBIENESNAL_DICI_M_36"
   },
-  "api": "datos.gob.ar",
+  "api": "INDEC y datos.gob.ar",
   "variaciones": "publicadas por el INDEC (un decimal)"
- },
- "parcial": {
-  "secciones_hasta": "2026-10",
-  "kpis_secciones": {
-   "mensual": 2.2,
-   "mensual_previo": 1.9,
-   "interanual": 33.1,
-   "interanual_previo": 33.4,
-   "acum_anio": 26.3,
-   "acum_gobierno": 354.0,
-   "promedio_mensual": 4.42
-  },
-  "meses": [
-   {
-    "mes": "2026-11",
-    "fuente": "INDEC, Índice de precios al consumidor, noviembre de 2026 (informe del 15-dic-2026)",
-    "link": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31"
-   }
-  ]
  },
  "dato_del_mes": {
   "edicion": "2026-11",
