@@ -521,6 +521,17 @@ def regiones(inicio, mes):
     return {"ids": ids, "ids_rubros": ids_rub, "regiones": salida}
 
 
+def regiones_completas(x, mes):
+    """True si están las seis regiones con todos sus rubros y sin valores vacíos, hasta `mes` como máximo."""
+    lista = (x or {}).get("regiones", [])
+    return len(lista) == len(REGIONES_IPC) and all(
+        None not in (g["mensual"], g["interanual"], g["acum_anio"], g["acum_gobierno"])
+        and len(g["rubros"]) == len(DIVISIONES)
+        and all(s["valor"] is not None for s in g["serie_mensual"])
+        and g["serie_mensual"][-1]["fecha"] <= ym(mes)
+        for g in lista)
+
+
 # ------------------------------------------------------------------
 # Poder de compra: salarios y canastas (API del INDEC)
 # ------------------------------------------------------------------
@@ -742,7 +753,12 @@ def sumar_dato_del_mes(datos):
         datos["dato_del_mes"] = previo.get("dato_del_mes")
     print("📥 Actividad económica (EMAE)")
     try:
-        datos["actividad"] = actividad()
+        nueva, guardada = actividad(), previo.get("actividad")
+        if guardada and guardada["ultimo"] > nueva["ultimo"]:
+            # Sin la API del INDEC, datos.gob.ar va un mes atrás y cambiaría hasta el titular
+            print(f"::warning::EMAE solo hasta {nueva['ultimo']}: se conserva el publicado, hasta {guardada['ultimo']}.")
+            nueva = guardada
+        datos["actividad"] = nueva
     except Exception as e:
         print(f"   ⚠️ actividad: {e}")
         datos["actividad"] = previo.get("actividad")
@@ -840,8 +856,14 @@ def calcular():
     except Exception as e:  # el mapa no debe frenar la actualización de la portada
         print(f"   ⚠️ regiones: {e}")
         por_region = None
-    if por_region is None and SALIDA.exists():
-        por_region = json.loads(SALIDA.read_text(encoding="utf-8")).get("regiones")
+    if SALIDA.exists():
+        guardadas = json.loads(SALIDA.read_text(encoding="utf-8")).get("regiones")
+        if por_region is None:
+            por_region = guardadas
+        elif regiones_completas(guardadas, mes) and not regiones_completas(por_region, mes):
+            # Pasa cuando la API del INDEC no responde: datos.gob.ar no tiene todas las series
+            print("::warning::Regiones incompletas en esta corrida: el mapa queda con los datos anteriores.")
+            por_region = guardadas
 
     # 4b. Poder de compra: salarios reales y canastas (API del INDEC y datos.gob.ar) ---
     try:
