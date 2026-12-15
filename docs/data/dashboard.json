@@ -1,18 +1,18 @@
 {
- "actualizado": "2026-11-24T19:07+00:00",
- "ultimo_mes": "2026-10",
+ "actualizado": "2026-12-15T19:41+00:00",
+ "ultimo_mes": "2026-11",
  "inicio": "2023-11",
  "fin_mandato": "2027-11",
- "mes_gobierno": 35,
- "meses_restantes": 13,
+ "mes_gobierno": 36,
+ "meses_restantes": 12,
  "kpis": {
-  "mensual": 2.2,
-  "mensual_previo": 1.9,
-  "interanual": 33.1,
-  "interanual_previo": 33.4,
-  "acum_anio": 26.3,
-  "acum_gobierno": 354.0,
-  "promedio_mensual": 4.42
+  "mensual": 1.5,
+  "mensual_previo": 2.2,
+  "interanual": 31.9,
+  "interanual_previo": 33.1,
+  "acum_anio": 28.3,
+  "acum_gobierno": 360.8,
+  "promedio_mensual": 4.34
  },
  "serie": [
   {
@@ -294,6 +294,12 @@
    "acumulada": 354.0,
    "mensual_ind": 2.2,
    "interanual_ind": 33.1
+  },
+  {
+   "fecha": "2026-11",
+   "mensual": 1.5,
+   "interanual": 31.9,
+   "acumulada": 360.8
   }
  ],
  "hitos": {
@@ -306,8 +312,8 @@
    "interanual_ind": 211.4
   },
   "primeros_5": 107.0,
-  "resto": 119.3,
-  "meses_resto": 30
+  "resto": 122.6,
+  "meses_resto": 31
  },
  "rubros": [
   {
@@ -1256,147 +1262,147 @@
     "mensual": 2.0,
     "interanual": 33.0,
     "acum_anio": 26.3,
-    "acum_gobierno": 362.1,
+    "acum_gobierno": null,
     "serie_mensual": [
      {
       "fecha": "2023-12",
-      "valor": 25.08
+      "valor": null
      },
      {
       "fecha": "2024-01",
-      "valor": 19.55
+      "valor": null
      },
      {
       "fecha": "2024-02",
-      "valor": 14.97
+      "valor": null
      },
      {
       "fecha": "2024-03",
-      "valor": 11.48
+      "valor": null
      },
      {
       "fecha": "2024-04",
-      "valor": 9.23
+      "valor": null
      },
      {
       "fecha": "2024-05",
-      "valor": 4.3
+      "valor": null
      },
      {
       "fecha": "2024-06",
-      "valor": 4.35
+      "valor": null
      },
      {
       "fecha": "2024-07",
-      "valor": 4.04
+      "valor": null
      },
      {
       "fecha": "2024-08",
-      "valor": 4.14
+      "valor": null
      },
      {
       "fecha": "2024-09",
-      "valor": 3.72
+      "valor": null
      },
      {
       "fecha": "2024-10",
-      "valor": 2.82
+      "valor": null
      },
      {
       "fecha": "2024-11",
-      "valor": 2.6
+      "valor": null
      },
      {
       "fecha": "2024-12",
-      "valor": 2.87
+      "valor": null
      },
      {
       "fecha": "2025-01",
-      "valor": 2.02
+      "valor": null
      },
      {
       "fecha": "2025-02",
-      "valor": 2.23
+      "valor": null
      },
      {
       "fecha": "2025-03",
-      "valor": 3.85
+      "valor": null
      },
      {
       "fecha": "2025-04",
-      "valor": 2.76
+      "valor": null
      },
      {
       "fecha": "2025-05",
-      "valor": 1.5
+      "valor": null
      },
      {
       "fecha": "2025-06",
-      "valor": 2.02
+      "valor": null
      },
      {
       "fecha": "2025-07",
-      "valor": 1.87
+      "valor": null
      },
      {
       "fecha": "2025-08",
-      "valor": 1.87
+      "valor": null
      },
      {
       "fecha": "2025-09",
-      "valor": 2.1
+      "valor": null
      },
      {
       "fecha": "2025-10",
-      "valor": 2.4
+      "valor": null
      },
      {
       "fecha": "2025-11",
-      "valor": 2.48
+      "valor": null
      },
      {
       "fecha": "2025-12",
-      "valor": 2.79
+      "valor": null
      },
      {
       "fecha": "2026-01",
-      "valor": 2.77
+      "valor": null
      },
      {
       "fecha": "2026-02",
-      "valor": 2.62
+      "valor": null
      },
      {
       "fecha": "2026-03",
-      "valor": 3.41
+      "valor": null
      },
      {
       "fecha": "2026-04",
-      "valor": 2.76
+      "valor": null
      },
      {
       "fecha": "2026-05",
-      "valor": 2.28
+      "valor": null
      },
      {
       "fecha": "2026-06",
-      "valor": 1.87
+      "valor": null
      },
      {
       "fecha": "2026-07",
-      "valor": 2.27
+      "valor": null
      },
      {
       "fecha": "2026-08",
-      "valor": 1.64
+      "valor": null
      },
      {
       "fecha": "2026-09",
-      "valor": 2.01
+      "valor": null
      },
      {
       "fecha": "2026-10",
-      "valor": 1.98
+      "valor": null
      }
     ],
     "ponderaciones": {
@@ -1434,11 +1440,6 @@
       "interanual": 46.3,
       "acum_gobierno": 622.0
      },
-     "Equipamiento y mantenimiento del hogar": {
-      "mensual": 1.4,
-      "interanual": 24.0,
-      "acum_gobierno": 242.4
-     },
      "Salud": {
       "mensual": 1.5,
       "interanual": 33.9,
@@ -1463,11 +1464,6 @@
       "mensual": 1.1,
       "interanual": 40.5,
       "acum_gobierno": 443.6
-     },
-     "Restaurantes y hoteles": {
-      "mensual": 0.9,
-      "interanual": 33.3,
-      "acum_gobierno": 389.1
      },
      "Bienes y servicios varios": {
       "mensual": 2.4,
@@ -3686,8 +3682,27 @@
    "Restaurantes y hoteles": "146.3_IRESTAUNAL_DICI_M_33",
    "Bienes y servicios varios": "146.3_IBIENESNAL_DICI_M_36"
   },
-  "api": "INDEC (api.indec.gob.ar) y datos.gob.ar",
+  "api": "datos.gob.ar",
   "variaciones": "publicadas por el INDEC (un decimal)"
+ },
+ "parcial": {
+  "secciones_hasta": "2026-10",
+  "kpis_secciones": {
+   "mensual": 2.2,
+   "mensual_previo": 1.9,
+   "interanual": 33.1,
+   "interanual_previo": 33.4,
+   "acum_anio": 26.3,
+   "acum_gobierno": 354.0,
+   "promedio_mensual": 4.42
+  },
+  "meses": [
+   {
+    "mes": "2026-11",
+    "fuente": "INDEC, Índice de precios al consumidor, noviembre de 2026 (informe del 15-dic-2026)",
+    "link": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31"
+   }
+  ]
  },
  "dato_del_mes": {
   "edicion": "2026-11",
