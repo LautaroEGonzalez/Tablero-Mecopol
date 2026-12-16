@@ -54,7 +54,7 @@ Hasta que corra la primera actualización, el tablero muestra datos de prueba co
 | Cuándo | Qué hacer |
 |---|---|
 | Si la Action falla con "Faltan rubros" | Buscar el id de la serie en datos.gob.ar y cargarlo en `ids_divisiones` |
-| Una vez por mes | Editar `fuentes/dato_del_mes.json`: mes de la edición, título, bajada y agenda de fechas del recuadro «Qué mirar este mes». Los números de la actividad se calculan solos |
+| Una vez por mes | Editar `fuentes/dato_del_mes.json`: la nota principal (`lectura`: título, bajada, fuente y párrafos), mes de la edición, título, bajada y agenda de fechas del recuadro «Qué mirar este mes». Los números de la actividad se calculan solos |
 | Cuando el INDEC publica el PIB del trimestre | Cargar el campo `pib` de `fuentes/dato_del_mes.json` (trimestre, variación sin estacionalidad contra el anterior y link al informe) |
 
 Todo se puede editar desde la web de GitHub, con el lápiz de cada archivo. Al guardar, la Action corre sola.

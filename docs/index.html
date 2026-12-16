@@ -338,6 +338,7 @@ th.rel, td.rel { width: 38%; text-align: center; }
 .editorial { max-width: 68ch; }
 .editorial p { margin: 0 0 14px; font-size: 18px; line-height: 1.6; }
 .editorial p:first-child { font-size: 20px; font-weight: 600; line-height: 1.5; }
+.editorial.nota p:not(.firma) { font-size: 18px; font-weight: 400; line-height: 1.6; }
 .editorial .firma { margin: 0; font-size: 14px; font-weight: 700; color: var(--txt-2); }
 .act-cuerpo { display: grid; grid-template-columns: minmax(250px, 310px) minmax(0, 1fr); }
 .act-cuerpo.solo { grid-template-columns: minmax(0, 1fr); }
@@ -406,6 +407,7 @@ code { font-size: 13px; background: var(--bordo-osc); padding: 1px 5px; overflow
   </div>
   <nav class="secs" aria-label="Secciones" id="secs">
     <a href="#sec-mes" data-s="sec-mes">Último mes</a>
+    <a href="#sec-lectura" data-s="sec-lectura">Lectura</a>
     <a href="#sec-mirar" data-s="sec-mirar">Qué mirar</a>
     <a href="#sec-serie" data-s="sec-serie">Serie</a>
     <a href="#sec-regiones" data-s="sec-regiones">Regiones</a>
@@ -710,6 +712,8 @@ code { font-size: 13px; background: var(--bordo-osc); padding: 1px 5px; overflow
           <p class="pie"><span>Inflación de ${mesL(MS)}. Estimación de MECOPOL. <a href="#sec-canasta">Ver cómo se calcula</a></span></p></div>` : ''}
         </div>
       </section>
+
+      ${seccionLectura(d.dato_del_mes)}
 
       ${mirar}
 
@@ -1102,6 +1106,21 @@ code { font-size: 13px; background: var(--bordo-osc); padding: 1px 5px; overflow
   function rachaActividad(A) {
     const L = A.trimestres, n = A.racha || 0;
     return { L, racha: n ? L.slice(-n) : [], ref: n && L.length > n ? L[L.length - 1 - n] : null };
+  }
+
+  // la nota principal del equipo («lectura» en fuentes/dato_del_mes.json); sin nota, no hay recuadro
+  function seccionLectura(D) {
+    const N = D && D.lectura;
+    const texto = [].concat((N && N.texto) || []).filter(x => typeof x === 'string' && x.trim());
+    if (!N || !N.titulo || !texto.length) return '';
+    return `
+      <section class="sec mirar" id="sec-lectura" aria-labelledby="lectura-t"><article class="marco">
+        <header class="marco-cab"><h2 id="lectura-t">La lectura de MECOPOL</h2>
+          <p class="edicion"><b>${N.edicion ? Mayus1(largo(N.edicion)) : ''}</b><span>Editorial del equipo.</span></p></header>
+        <div class="marco-in"><div class="tema"><h3>${N.titulo}</h3>
+          ${N.bajada ? `<p><b>${N.bajada}</b></p>` : ''}${N.fuente ? `<p>${N.fuente}</p>` : ''}</div>
+          <div class="editorial nota">${texto.map(x => `<p>${x}</p>`).join('')}<p class="firma">Editorial de MECOPOL.</p></div></div>
+      </article></section>`;
   }
 
   function seccionMirar(D, A) {
