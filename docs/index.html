@@ -1124,7 +1124,7 @@ code { font-size: 13px; background: var(--bordo-osc); padding: 1px 5px; overflow
   }
 
   function seccionMirar(D, A) {
-    if (!D) return '';
+    if (!D || !D.titulo) return '';   // sin tema cargado, no hay recuadro
     const hoy = new Date().toISOString().slice(0, 10);
     const agenda = (D.agenda || []).filter(x => x && x.fecha && x.que);
     const agendaHtml = agenda.length ? `
